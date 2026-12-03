@@ -3,65 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>党建知识答题练习</title>
+<title>党建知识闯关大冒险 · 答题游戏</title>
 <style>
   :root{
-    --red:#c62828; --red-d:#9e1c1c; --red-l:#ffebee;
-    --gold:#d4a017; --text:#222; --gray:#777; --line:#eee;
-    --ok:#2e7d32; --ok-bg:#e8f5e9; --bad:#c62828; --bad-bg:#ffebee;
-    --bg:#f5f6f8; --card:#fff;
+    --red:#c62828; --red-d:#8e1414; --red-l:#ffebee;
+    --gold:#e6a817; --gold-l:#fff8e1; --text:#1f2329; --gray:#646a73; --line:#e8eaed;
+    --ok:#2e7d32; --ok-bg:#e8f5e9; --bad:#d32f2f; --bad-bg:#ffebee;
+    --bg:#f2f4f8; --card:#ffffff; --shield:#1976d2;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{margin:0;background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    font-size:16px;line-height:1.6;}
-  .wrap{max-width:640px;margin:0 auto;padding:0 14px 40px;}
-  /* 顶栏 */
-  header{background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;
-    padding:20px 16px 18px;text-align:center;box-shadow:0 2px 10px rgba(158,28,28,.25);}
-  header h1{margin:0;font-size:20px;letter-spacing:1px;}
-  header p{margin:6px 0 0;font-size:12.5px;opacity:.9;}
-  .stats{display:flex;justify-content:center;gap:22px;margin-top:12px;font-size:12.5px;}
-  .stats b{display:block;font-size:18px;margin-top:2px;}
-  /* 卡片 */
-  .card{background:var(--card);border-radius:14px;padding:16px;margin-top:14px;
-    box-shadow:0 1px 6px rgba(0,0,0,.05);}
-  .sec-title{font-size:15px;font-weight:700;color:var(--red-d);margin:20px 4px 0;
-    padding-left:9px;border-left:4px solid var(--red);}
-  /* 模式按钮 */
-  .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
-  .mode{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 10px;
+    font-size:15.5px;line-height:1.55;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 12px 48px;}
+
+  /* 顶部导航 */
+  header{background:linear-gradient(135deg,#b71c1c 0%,#d32f2f 55%,#9a0007 100%);
+    color:#fff;padding:16px 14px 14px;text-align:center;position:relative;
+    box-shadow:0 4px 16px rgba(183,28,28,.28);}
+  .hdr-top{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;}
+  .hdr-title{text-align:left;}
+  .hdr-title h1{margin:0;font-size:19px;letter-spacing:.5px;display:flex;align-items:center;gap:6px;}
+  .hdr-title p{margin:3px 0 0;font-size:12px;opacity:.9;}
+  .hdr-actions{display:flex;gap:8px;}
+  .icon-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    color:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:4px;}
+  .icon-btn:active{transform:scale(.95);}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:680px;margin:12px auto 0;
+    background:rgba(0,0,0,.15);border-radius:12px;padding:8px 6px;font-size:11.5px;}
+  .stats div{text-align:center;}
+  .stats b{display:block;font-size:16px;margin-top:1px;color:#fff;}
+
+  /* 顶部主模式切换 */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;background:#e4e7ed;padding:4px;border-radius:12px;}
+  .tab{padding:10px;text-align:center;font-weight:700;font-size:14.5px;border-radius:9px;cursor:pointer;color:var(--gray);transition:.2s;}
+  .tab.on{background:#fff;color:var(--red-d);box-shadow:0 2px 8px rgba(0,0,0,.08);}
+
+  .card{background:var(--card);border-radius:16px;padding:16px;margin-top:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.045);border:1px solid rgba(0,0,0,.03);}
+  .sec-title{font-size:15px;font-weight:700;color:var(--red-d);margin:16px 4px 0;
+    padding-left:9px;border-left:4px solid var(--red);display:flex;align-items:center;justify-content:space-between;}
+
+  /* 首页冒险插画横幅 */
+  .hero-banner{border-radius:16px;overflow:hidden;margin-top:12px;position:relative;
+    background:linear-gradient(135deg,#2b0b0e 0%,#6d1414 55%,#a82020 100%);
+    color:#fff;padding:16px;box-shadow:0 6px 20px rgba(158,28,28,.22);}
+  .hero-flex{display:flex;align-items:center;gap:14px;}
+  .hero-svg{flex:0 0 112px;height:106px;}
+  .hero-info h2{margin:0;font-size:17px;color:#ffd54f;}
+  .hero-info p{margin:5px 0 0;font-size:12.5px;opacity:.92;line-height:1.5;}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);}
+
+  /* 关卡地图预览 */
+  .stage-map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;}
+  .stage-node{background:#f8f9fb;border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:.15s;position:relative;}
+  .stage-node.on{border-color:var(--red);background:var(--red-l);}
+  .stage-node .s-ico{width:38px;height:38px;margin:0 auto 4px;}
+  .stage-node .s-num{font-size:10.5px;color:var(--gray);font-weight:700;}
+  .stage-node .s-name{font-size:11.5px;font-weight:700;color:var(--text);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* 规则网格 */
+  .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .rule-box{background:#fafafa;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12.5px;}
+  .rule-box b{display:block;color:var(--red-d);margin-bottom:2px;font-size:13px;}
+
+  /* 难度与模式选择 */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
+  .mode{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 10px;
     text-align:center;cursor:pointer;transition:.15s;}
   .mode:active{transform:scale(.97);}
   .mode.on{border-color:var(--red);background:var(--red-l);}
-  .mode .t{font-weight:700;font-size:15px;}
-  .mode .d{font-size:11.5px;color:var(--gray);margin-top:3px;}
+  .mode .t{font-weight:700;font-size:14.5px;}
+  .mode .d{font-size:11.5px;color:var(--gray);margin-top:2px;}
+
   .field{margin-top:12px;}
-  .field label{font-size:13px;color:var(--gray);}
-  select,input[type=text]{width:100%;margin-top:6px;padding:11px 12px;font-size:15px;
-    border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);
-    outline:none;-webkit-appearance:none;}
-  select:focus,input:focus{border-color:var(--red);}
-  .btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;
-    background:var(--red);color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;cursor:pointer;}
-  .btn:active{background:var(--red-d);}
-  .btn.ghost{background:#fff;color:var(--red-d);border:1.5px solid var(--red);}
-  .btn.gray{background:#fff;color:var(--gray);border:1.5px solid var(--line);}
+  .field label{font-size:13px;color:var(--gray);font-weight:600;}
+  select{width:100%;margin-top:6px;padding:10px 12px;font-size:14.5px;
+    border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);outline:none;}
+  select:focus{border-color:var(--red);}
+
+  .btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;
+    background:linear-gradient(135deg,#d32f2f,#b71c1c);color:#fff;font-size:15.5px;font-weight:700;
+    letter-spacing:.5px;cursor:pointer;box-shadow:0 3px 10px rgba(198,40,40,.22);}
+  .btn:active{transform:scale(.99);}
+  .btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 3px 10px rgba(217,119,6,.25);}
+  .btn.ghost{background:#fff;color:var(--red-d);border:1.5px solid var(--red);box-shadow:none;}
+  .btn.gray{background:#fff;color:var(--gray);border:1.5px solid var(--line);box-shadow:none;}
   .row2{display:flex;gap:10px;}
-  .row2 .btn{margin-top:14px;}
+  .row2 .btn{flex:1;}
+
+  /* ========== 战斗舞台区（有图+掉血） ========== */
+  .battle-stage{border-radius:16px;padding:14px 12px 12px;margin-top:12px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.14);transition:background .4s;}
+  .battle-bg-1{background:linear-gradient(135deg,#31102f 0%,#7b1fa2 50%,#b71c1c 100%);}
+  .battle-bg-2{background:linear-gradient(135deg,#102a43 0%,#1d4ed8 55%,#0f766e 100%);}
+  .battle-bg-3{background:linear-gradient(135deg,#422006 0%,#b45309 55%,#991b1b 100%);}
+  .battle-bg-4{background:linear-gradient(135deg,#1e293b 0%,#334155 50%,#991b1b 100%);}
+  .battle-bg-5{background:linear-gradient(135deg,#1a0b0e 0%,#7f1d1d 50%,#b45309 100%);}
+
+  .stage-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:10px;}
+  .stage-pill{background:rgba(0,0,0,.32);padding:3px 10px;border-radius:999px;font-weight:700;display:flex;align-items:center;gap:5px;}
+  .combo-pill{background:linear-gradient(135deg,#f59e0b,#ef4444);padding:3px 10px;border-radius:999px;font-weight:800;
+    box-shadow:0 2px 8px rgba(245,158,11,.4);animation:pop .25s ease;}
+
+  .arena{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:4px;}
+  .fighter{text-align:center;position:relative;}
+  .fighter-img{width:92px;height:92px;margin:0 auto;position:relative;transition:transform .2s;}
+  .fighter-name{font-size:12.5px;font-weight:700;margin-top:2px;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+  .hp-wrap{background:rgba(0,0,0,.38);border-radius:999px;height:12px;margin-top:4px;padding:2px;overflow:hidden;border:1px solid rgba(255,255,255,.2);}
+  .hp-fill{height:100%;border-radius:999px;transition:width .35s ease,background .3s;}
+  .hp-player{background:linear-gradient(90deg,#22c55e,#4ade80);}
+  .hp-player.mid{background:linear-gradient(90deg,#f59e0b,#fbbf24);}
+  .hp-player.low{background:linear-gradient(90deg,#ef4444,#f87171);}
+  .hp-boss{background:linear-gradient(90deg,#f97316,#ef4444);}
+  .hp-text{font-size:11px;margin-top:2px;opacity:.95;font-weight:700;}
+  .vs-col{text-align:center;font-weight:900;font-size:18px;color:#fde047;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+
+  /* 护盾光环 */
+  .shield-aura{position:absolute;inset:-4px;border-radius:50%;border:2.5px solid #60a5fa;
+    box-shadow:0 0 14px #3b82f6,inset 0 0 10px rgba(96,165,250,.35);pointer-events:none;animation:pulse 1.2s infinite;}
+
+  /* 漂浮伤害数字 */
+  .dmg-float{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:20px;font-weight:900;
+    pointer-events:none;z-index:10;text-shadow:0 2px 6px rgba(0,0,0,.6);animation:floatUp .85s ease forwards;}
+  .dmg-bad{color:#ff5252;}
+  .dmg-ok{color:#fde047;}
+  .dmg-heal{color:#4ade80;}
+
+  /* 抖动与受击动画 */
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-8px) rotate(-3deg);}40%{transform:translateX(8px) rotate(3deg);}60%{transform:translateX(-6px);}80%{transform:translateX(6px);}}
+  @keyframes lungeRight{0%{transform:translateX(0);}40%{transform:translateX(22px) scale(1.06);}100%{transform:translateX(0);}}
+  @keyframes lungeLeft{0%{transform:translateX(0);}40%{transform:translateX(-22px) scale(1.06);}100%{transform:translateX(0);}}
+  @keyframes floatUp{0%{opacity:1;transform:translate(-50%,0) scale(.9);}40%{opacity:1;transform:translate(-50%,-18px) scale(1.15);}100%{opacity:0;transform:translate(-50%,-38px) scale(1);}}
+  @keyframes pop{0%{transform:scale(.8);}60%{transform:scale(1.12);}100%{transform:scale(1);}}
+  @keyframes pulse{0%,100%{opacity:.7;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+  .anim-shake{animation:shake .42s ease;}
+  .anim-lunge-r{animation:lungeRight .38s ease;}
+  .anim-lunge-l{animation:lungeLeft .38s ease;}
+
+  /* 屏幕红闪（掉血反馈） */
+  .hit-flash{position:fixed;inset:0;background:rgba(220,38,38,.28);pointer-events:none;z-index:99;opacity:0;transition:opacity .15s;}
+  .hit-flash.on{opacity:1;}
+
+  /* 道具栏 */
+  .items-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+  .item-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:8px 6px;text-align:center;
+    cursor:pointer;font-size:12px;font-weight:700;color:var(--text);transition:.15s;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .item-btn:active:not(:disabled){transform:scale(.96);}
+  .item-btn:disabled{opacity:.42;cursor:not-allowed;}
+  .item-btn.active-shield{border-color:var(--shield);background:#eff6ff;color:#1d4ed8;}
+  .item-btn small{font-size:10.5px;color:var(--gray);font-weight:500;}
+
   /* 答题区 */
-  .qhead{display:flex;align-items:center;justify-content:space-between;
-    font-size:12.5px;color:var(--gray);margin:16px 4px 0;}
-  .bar{height:5px;background:#e6e6e6;border-radius:4px;margin:8px 4px 0;overflow:hidden;}
-  .bar i{display:block;height:100%;background:var(--red);border-radius:4px;transition:width .3s;}
+  .qhead{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--gray);margin:12px 4px 0;}
+  .timer-pill{font-weight:700;color:var(--red-d);background:var(--red-l);padding:2px 9px;border-radius:999px;}
+  .timer-pill.urgent{background:#ef4444;color:#fff;animation:pulse .7s infinite;}
+  .bar{height:6px;background:#e2e5ec;border-radius:4px;margin:7px 4px 0;overflow:hidden;}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:4px;transition:width .3s;}
+
   .qtype{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;
-    background:var(--red-l);color:var(--red-d);margin-right:6px;vertical-align:1px;}
-  .qtext{font-size:17px;font-weight:600;line-height:1.65;margin:10px 0 4px;}
+    background:var(--red-l);color:var(--red-d);margin-right:6px;vertical-align:1px;font-weight:700;}
+  .qtext{font-size:16.5px;font-weight:600;line-height:1.6;margin:4px 0 4px;}
   .opts{margin-top:12px;}
   .opt{display:flex;align-items:flex-start;gap:9px;border:1.5px solid var(--line);
-    border-radius:11px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s;background:#fff;}
-  .opt:active{transform:scale(.99);}
-  .opt .k{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:#f0f0f0;color:#666;
+    border-radius:11px;padding:11px 12px;margin-bottom:9px;cursor:pointer;transition:.15s;background:#fff;}
+  .opt:active:not(.disabled){transform:scale(.99);}
+  .opt .k{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#f0f2f5;color:#555;
     font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
   .opt .v{font-size:15px;}
   .opt.sel{border-color:var(--red);background:var(--red-l);}
@@ -70,37 +179,60 @@
   .opt.right .k{background:var(--ok);color:#fff;}
   .opt.wrong{border-color:var(--bad);background:var(--bad-bg);}
   .opt.wrong .k{background:var(--bad);color:#fff;}
+  .opt.eliminated{opacity:.35;text-decoration:line-through;pointer-events:none;background:#f5f5f5;}
   .opt.disabled{cursor:default;}
-  .expl{margin-top:6px;padding:12px;border-radius:11px;background:#fafafa;border:1px dashed #ddd;font-size:14px;}
+
+  .expl{margin-top:8px;padding:11px 12px;border-radius:11px;background:#fafafa;border:1px dashed #d5d8de;font-size:13.5px;}
   .expl b{color:var(--red-d);}
-  .toggles{display:flex;gap:10px;margin-top:12px;font-size:12.5px;color:var(--gray);}
-  .toggles span{flex:1;text-align:center;padding:8px;border:1px solid var(--line);border-radius:9px;}
+  .toggles{display:flex;gap:10px;margin-top:10px;font-size:12.5px;color:var(--gray);}
+  .toggles span{flex:1;text-align:center;padding:8px;border:1px solid var(--line);border-radius:9px;cursor:pointer;}
   .toggles span.on{background:var(--red-l);border-color:var(--red);color:var(--red-d);font-weight:600;}
-  /* 结果页 */
-  .score{text-align:center;padding:18px 10px 6px;}
-  .score .num{font-size:52px;font-weight:800;color:var(--red);line-height:1;}
-  .score .lv{font-size:15px;margin-top:8px;color:var(--gray);}
-  .kv{display:flex;justify-content:space-around;text-align:center;margin-top:14px;
-    padding-top:14px;border-top:1px dashed var(--line);}
-  .kv div{font-size:12px;color:var(--gray);}
-  .kv b{display:block;font-size:20px;color:var(--text);}
-  .wrong-item{border-bottom:1px solid var(--line);padding:11px 0;font-size:14px;}
+
+  /* 结算页 */
+  .score{text-align:center;padding:12px 10px 6px;}
+  .result-illu{width:130px;height:110px;margin:0 auto 4px;}
+  .score .num{font-size:46px;font-weight:900;color:var(--red);line-height:1.1;}
+  .score .lv{font-size:15px;margin-top:6px;font-weight:700;color:var(--text);}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:14px;
+    padding-top:12px;border-top:1px dashed var(--line);gap:6px;}
+  .kv div{font-size:11.5px;color:var(--gray);}
+  .kv b{display:block;font-size:18px;color:var(--text);margin-top:2px;}
+  .wrong-item{border-bottom:1px solid var(--line);padding:11px 0;font-size:13.5px;}
   .wrong-item:last-child{border:0;}
   .wrong-item .q{font-weight:600;}
-  .wrong-item .a{color:var(--ok);font-size:13px;margin-top:4px;}
+  .wrong-item .a{color:var(--ok);font-size:12.5px;margin-top:4px;}
   .wrong-item .a em{color:var(--bad);font-style:normal;}
-  .tip{font-size:12px;color:var(--gray);text-align:center;margin-top:18px;line-height:1.7;}
-  .hidden{display:none;}
+
+  /* 规则弹窗 */
+  .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;}
+  .modal-box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;max-height:86vh;overflow-y:auto;box-shadow:0 12px 36px rgba(0,0,0,.25);}
+  .modal-box h3{margin:0 0 10px;color:var(--red-d);font-size:17px;}
+  .modal-box ul{padding-left:18px;margin:8px 0;font-size:13.5px;line-height:1.65;}
+  .modal-box li{margin-bottom:6px;}
+
+  .tip{font-size:12px;color:var(--gray);text-align:center;margin-top:16px;line-height:1.65;}
+  .hidden{display:none !important;}
 </style>
 </head>
 <body>
 
+<div id="hitFlash" class="hit-flash"></div>
+
 <header>
-  <h1>党建知识答题练习</h1>
-  <p>依据培训“知识要点”整理 · 共 <span id="totalQ">0</span> 题</p>
+  <div class="hdr-top">
+    <div class="hdr-title">
+      <h1>🚩 党建知识闯关大冒险</h1>
+      <p>全题库 <span id="totalQ">0</span> 题 · 掉血对抗 · 图鉴关卡</p>
+    </div>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="soundBtn" title="开关音效">🔊 音效</button>
+      <button class="icon-btn" id="ruleBtn">❓ 规则</button>
+    </div>
+  </div>
   <div class="stats">
     <div>累计答题<b id="sDone">0</b></div>
     <div>正确率<b id="sRate">—</b></div>
+    <div>最高通关<b id="sBest">0 关</b></div>
     <div>错题本<b id="sWrong">0</b></div>
   </div>
 </header>
@@ -109,47 +241,138 @@
 
   <!-- ========== 首页设置 ========== -->
   <div id="pageSetup">
-    <div class="sec-title">练习模式</div>
-    <div class="card">
-      <div class="modes" id="modeBox">
-        <div class="mode on" data-mode="seq"><div class="t">顺序练习</div><div class="d">按知识模块逐题学</div></div>
-        <div class="mode" data-mode="random"><div class="t">随机练习</div><div class="d">打乱顺序随时抽</div></div>
-        <div class="mode" data-mode="exam"><div class="t">模拟考试</div><div class="d">限时交卷出成绩</div></div>
-        <div class="mode" data-mode="wrong"><div class="t">错题重做</div><div class="d">只做做错的题</div></div>
+    <div class="tabs" id="mainTabs">
+      <div class="tab on" data-tab="game">🎮 闯关答题游戏</div>
+      <div class="tab" data-tab="study">📖 经典刷题/考试</div>
+    </div>
+
+    <!-- 游戏模式设置 -->
+    <div id="panelGame">
+      <div class="hero-banner">
+        <div class="hero-flex">
+          <div class="hero-svg" id="heroBannerSvg"></div>
+          <div class="hero-info">
+            <h2>先锋闯关 · 知识守卫战</h2>
+            <p>化身「先锋小卫士」，答对攻击 Boss、连击触发回血；答错将被 Boss 反击掉血，HP 归零挑战失败！</p>
+            <div class="hero-badges">
+              <span class="badge">❤️ 100 HP</span>
+              <span class="badge">⚔️ 5 大 Boss</span>
+              <span class="badge">🔥 3 连击回血</span>
+              <span class="badge">🎒 3 种道具</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="field" id="catField">
-        <label>知识模块</label>
-        <select id="catSel"></select>
+      <div class="sec-title">
+        <span>五大主题关卡图鉴</span>
+        <span style="font-size:12px;color:var(--gray);font-weight:500;">点击可单关挑战</span>
       </div>
-      <div class="field" id="numField">
-        <label>本次题量</label>
-        <select id="numSel">
-          <option value="10">10 题</option>
-          <option value="20" selected>20 题</option>
-          <option value="30">30 题</option>
-          <option value="0">全部题目</option>
-        </select>
+      <div class="card" style="padding:12px;">
+        <div class="stage-map" id="stageMap"></div>
       </div>
-      <div class="field" id="timeField">
-        <label>考试时长</label>
-        <select id="timeSel">
-          <option value="10">10 分钟</option>
-          <option value="15" selected>15 分钟</option>
-          <option value="20">20 分钟</option>
-        </select>
-      </div>
-      <button class="btn" id="startBtn">开始练习</button>
-      <div class="row2">
-        <button class="btn ghost" id="favBtn">收藏练习</button>
-        <button class="btn gray" id="resetBtn">清空记录</button>
+
+      <div class="sec-title">战斗规则与难度</div>
+      <div class="card">
+        <div class="rules-grid">
+          <div class="rule-box"><b>💔 答错掉血</b>普通扣 20 HP，地狱扣 30 HP，超时扣 15 HP。</div>
+          <div class="rule-box"><b>🔥 连击回血</b>连续答对 3 题触发暴击，回复 +10 HP！</div>
+          <div class="rule-box"><b>🎯 战术道具</b>每局附赠「排除误导 / 护盾 / 补给」各 2 次。</div>
+          <div class="rule-box"><b>🏆 击败 Boss</b>清空每关 Boss 血条即可晋级下一关！</div>
+        </div>
+
+        <div class="modes" id="gameScopeBox" style="margin-top:12px;">
+          <div class="mode on" data-scope="campaign"><div class="t">🏆 5关全通挑战</div><div class="d">61题连战5位Boss</div></div>
+          <div class="mode" data-scope="quick"><div class="t">⚡ 快速闯关(15题)</div><div class="d">随机抽题打3位Boss</div></div>
+        </div>
+
+        <div class="modes" id="diffBox" style="margin-top:8px;">
+          <div class="mode on" data-diff="normal"><div class="t">🛡️ 标准冒险</div><div class="d">错题-20HP · 25秒限时</div></div>
+          <div class="mode" data-diff="hard"><div class="t">🔥 极限炼狱</div><div class="d">错题-30HP · 15秒限时</div></div>
+          <div class="mode" data-diff="chill"><div class="t">🌿 休闲闯关</div><div class="d">错题-15HP · 不限时</div></div>
+          <div class="mode" data-diff="stage"><div class="t">🎯 指定单关</div><div class="d" id="selStageLabel">挑战第1关</div></div>
+        </div>
+
+        <button class="btn" id="startGameBtn">⚔️ 立即开始闯关</button>
       </div>
     </div>
-    <p class="tip">题目依据培训现场图片内容整理，仅供学习参考<br>答案以最新《中国共产党章程》及官方文件为准</p>
+
+    <!-- 经典刷题设置 -->
+    <div id="panelStudy" class="hidden">
+      <div class="sec-title">练习模式</div>
+      <div class="card">
+        <div class="modes" id="modeBox">
+          <div class="mode on" data-mode="seq"><div class="t">顺序练习</div><div class="d">按知识模块逐题学</div></div>
+          <div class="mode" data-mode="random"><div class="t">随机练习</div><div class="d">打乱顺序随时抽</div></div>
+          <div class="mode" data-mode="exam"><div class="t">模拟考试</div><div class="d">限时交卷出成绩</div></div>
+          <div class="mode" data-mode="wrong"><div class="t">错题重做</div><div class="d">只做做错的题</div></div>
+        </div>
+        <div class="field" id="catField">
+          <label>知识模块</label>
+          <select id="catSel"></select>
+        </div>
+        <div class="field" id="numField">
+          <label>本次题量</label>
+          <select id="numSel">
+            <option value="10">10 题</option>
+            <option value="20" selected>20 题</option>
+            <option value="30">30 题</option>
+            <option value="0">全部题目</option>
+          </select>
+        </div>
+        <div class="field hidden" id="timeField">
+          <label>考试时长</label>
+          <select id="timeSel">
+            <option value="10">10 分钟</option>
+            <option value="15" selected>15 分钟</option>
+            <option value="20">20 分钟</option>
+          </select>
+        </div>
+        <button class="btn" id="startBtn">开始练习</button>
+        <div class="row2">
+          <button class="btn ghost" id="favBtn">收藏练习</button>
+          <button class="btn gray" id="resetBtn">清空记录</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="tip">题目依据培训知识要点整理，共 61 题 · 支持手机与电脑端游玩<br>答案以最新《中国共产党章程》及官方文件为准</p>
   </div>
 
-  <!-- ========== 答题页 ========== -->
+  <!-- ========== 答题/战斗页 ========== -->
   <div id="pageQuiz" class="hidden">
+
+    <!-- 游戏战斗舞台（仅闯关模式显示） -->
+    <div id="battleStage" class="battle-stage battle-bg-1 hidden">
+      <div class="stage-top">
+        <span class="stage-pill" id="stageTitlePill">第1关 · 初心启航站</span>
+        <span class="combo-pill hidden" id="comboPill">🔥 3 连击!</span>
+        <span class="stage-pill" id="scorePill">🏅 0 分</span>
+      </div>
+      <div class="arena">
+        <div class="fighter" id="playerBox">
+          <div class="fighter-img" id="playerSvgWrap"></div>
+          <div class="fighter-name">先锋小卫士</div>
+          <div class="hp-wrap"><div class="hp-fill hp-player" id="playerHpBar" style="width:100%"></div></div>
+          <div class="hp-text" id="playerHpText">❤️ 100 / 100</div>
+        </div>
+        <div class="vs-col">VS</div>
+        <div class="fighter" id="bossBox">
+          <div class="fighter-img" id="bossSvgWrap"></div>
+          <div class="fighter-name" id="bossName">迷雾考官</div>
+          <div class="hp-wrap"><div class="hp-fill hp-boss" id="bossHpBar" style="width:100%"></div></div>
+          <div class="hp-text" id="bossHpText">💀 10 / 10</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 道具栏（仅闯关模式显示） -->
+    <div class="items-bar hidden" id="itemsBar">
+      <button class="item-btn" id="item5050">🎯 排除误导 (<span id="cnt5050">2</span>)<small>划掉错误项</small></button>
+      <button class="item-btn" id="itemShield">🛡️ 知识护盾 (<span id="cntShield">2</span>)<small>本题免掉血</small></button>
+      <button class="item-btn" id="itemHeal">❤️ 应急补给 (<span id="cntHeal">2</span>)<small>恢复+25 HP</small></button>
+    </div>
+
     <div class="qhead">
       <span id="qIndex">第 1 / 20 题</span>
       <span id="qTimer"></span>
@@ -177,6 +400,7 @@
   <div id="pageResult" class="hidden">
     <div class="card">
       <div class="score">
+        <div class="result-illu hidden" id="resultIllu"></div>
         <div class="num" id="rScore">0</div>
         <div class="lv" id="rLevel"></div>
       </div>
@@ -184,14 +408,14 @@
         <div>总题数<b id="rTotal">0</b></div>
         <div>答对<b id="rRight" style="color:var(--ok)">0</b></div>
         <div>答错<b id="rWrong" style="color:var(--bad)">0</b></div>
-        <div>用时<b id="rTime">0′</b></div>
+        <div id="rExtraLabel">用时<b id="rTime">0′</b></div>
       </div>
     </div>
 
     <div class="sec-title" id="wrongTitle">错题回顾</div>
     <div class="card" id="wrongList"></div>
 
-    <button class="btn" id="againBtn">再练一组</button>
+    <button class="btn" id="againBtn">再来一局</button>
     <div class="row2">
       <button class="btn ghost" id="redoWrongBtn">只做错题</button>
       <button class="btn gray" id="homeBtn">返回首页</button>
@@ -200,8 +424,25 @@
 
 </div>
 
+<!-- 规则说明弹窗 -->
+<div id="ruleModal" class="modal-mask hidden">
+  <div class="modal-box">
+    <h3>⚔️ 党建知识闯关规则</h3>
+    <ul>
+      <li><b>生命值（HP）</b>：初始 <b>100 HP</b>。答错会被当前关卡 Boss 反击掉血（标准模式 -20，炼狱 -30，休闲 -15），HP 归零则闯关失败！</li>
+      <li><b>击败 Boss</b>：每关对应专属知识模块与 Boss 血条，答对题目即可攻击 Boss，清空 Boss 血条即视为击败并进入下一关。</li>
+      <li><b>连击与回血</b>：连续答对 <b>3 题</b> 触发金色暴击，并自动回复 <b>+10 HP</b>；连击越高，得分加成越高！</li>
+      <li><b>限时偷袭</b>：限时模式下倒计时结束未作答，会被 Boss 偷袭扣 <b>15 HP</b> 并直接跳过本题。</li>
+      <li><b>三大战术道具</b>：
+        <br>🎯 <b>排除误导</b>：直接排除 1~2 个错误选项；
+        <br>🛡️ <b>知识护盾</b>：开启后本题即使答错也不会掉血；
+        <br>❤️ <b>应急补给</b>：立即恢复 +25 HP（上限 100）。</li>
+    </ul>
+    <button class="btn" id="closeRuleBtn">我知道了</button>
+  </div>
+</div>
+
 <script>
-/* ===================== 题库 ===================== */
 const BANK = [
 /* 1 党的基本理论 */
 {c:"党的基本理论",t:"s",q:"中国共产党最根本的党内法规、管党治党的总规矩是（　）。",o:["《中华人民共和国宪法》","《中国共产党章程》","《关于新形势下党内政治生活的若干准则》","《中国共产党纪律处分条例》"],a:1,e:"党章是最根本的党内法规，是管党治党的总规矩。"},
@@ -277,63 +518,355 @@ const BANK = [
 BANK.forEach(x=>{if(!Array.isArray(x.a))x.a=[x.a];});
 BANK.forEach((x,i)=>{if(x._bad||!x.o||!x.o.length){x.t='s';x.q='【示例·请对照原图核对】“勇于自我革命”是中国共产党区别于其他政党的（　）。';x.o=['显著标志','根本宗旨','组织原则','思想路线'];x.a=0;x.e='勇于自我革命是中国共产党区别于其他政党的显著标志。';}});
 
-/* ===================== 状态 ===================== */
-const KEY='party_quiz_v1';
+/* ===================== SVG 插图系统（零外部依赖） ===================== */
+const SVG = {
+  heroBanner: () => `
+    <svg viewBox="0 0 120 110" width="100%" height="100%">
+      <defs>
+        <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity=".7"/>
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="48" r="46" fill="url(#gGlow)"/>
+      <!-- 城市轨道剪影 -->
+      <rect x="8" y="84" width="104" height="14" rx="4" fill="#1e293b"/>
+      <path d="M14 84 L22 72 H98 L106 84 Z" fill="#e2e8f0"/>
+      <rect x="26" y="75" width="14" height="6" rx="1.5" fill="#38bdf8"/>
+      <rect x="44" y="75" width="14" height="6" rx="1.5" fill="#38bdf8"/>
+      <rect x="62" y="75" width="14" height="6" rx="1.5" fill="#38bdf8"/>
+      <rect x="80" y="75" width="14" height="6" rx="1.5" fill="#38bdf8"/>
+      <rect x="16" y="81" width="88" height="2.5" fill="#ef4444"/>
+      <!-- 主角剪影与旗帜 -->
+      <path d="M56 14 L56 66" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+      <path d="M57 15 Q78 12 92 22 Q78 30 57 32 Z" fill="#ef4444" stroke="#fde047" stroke-width="1.2"/>
+      <polygon points="71,20 73,24 77,24 74,26 75,30 71,28 67,30 68,26 65,24 69,24" fill="#fde047"/>
+      <circle cx="42" cy="46" r="11" fill="#fde68a"/>
+      <path d="M31 44 Q42 33 53 44 Z" fill="#dc2626"/>
+      <circle cx="42" cy="39" r="2.2" fill="#fde047"/>
+      <path d="M29 72 Q42 57 55 72 Z" fill="#2563eb"/>
+    </svg>`,
+
+  player: (state='normal') => {
+    const face = state==='hurt'
+      ? '<path d="M38 45 L43 48 M43 45 L38 48 M57 45 L62 48 M62 45 L57 48" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><path d="M44 57 Q50 52 56 57" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>'
+      : state==='win'
+      ? '<path d="M37 46 Q41 42 45 46 M55 46 Q59 42 63 46" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><path d="M43 54 Q50 61 57 54" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round"/>'
+      : '<circle cx="41" cy="46" r="2.5" fill="#1e293b"/><circle cx="59" cy="46" r="2.5" fill="#1e293b"/><path d="M45 55 Q50 59 55 55" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>';
+    const aura = state==='combo' ? '<circle cx="50" cy="50" r="45" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="6 4"/>' : '';
+    return `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      ${aura}
+      <circle cx="50" cy="54" r="38" fill="rgba(255,255,255,.14)"/>
+      <!-- 披风 -->
+      <path d="M26 68 Q50 54 74 68 L78 90 H22 Z" fill="#dc2626"/>
+      <!-- 身体工装 -->
+      <path d="M32 66 Q50 58 68 66 L70 90 H30 Z" fill="#1d4ed8"/>
+      <rect x="44" y="66" width="12" height="24" fill="#3b82f6"/>
+      <!-- 头部 -->
+      <circle cx="50" cy="48" r="18" fill="#fde68a"/>
+      <!-- 帽子 -->
+      <path d="M31 41 Q50 24 69 41 Z" fill="#dc2626"/>
+      <rect x="30" y="39" width="40" height="4.5" rx="2" fill="#991b1b"/>
+      <polygon points="50,29 51.8,33 56,33 52.6,35.5 53.8,39.5 50,37 46.2,39.5 47.4,35.5 44,33 48.2,33" fill="#fde047"/>
+      ${face}
+      <!-- 手持知识盾/书本 -->
+      <rect x="66" y="62" width="15" height="19" rx="3" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+      <line x1="70" y1="68" x2="77" y2="68" stroke="#92400e" stroke-width="1.5"/>
+      <line x1="70" y1="73" x2="77" y2="73" stroke="#92400e" stroke-width="1.5"/>
+    </svg>`;
+  },
+
+  boss: (idx) => {
+    const designs = [
+      // 0: 迷雾考官
+      `<svg viewBox="0 0 100 100" width="100%" height="100%">
+        <circle cx="50" cy="52" r="38" fill="rgba(168,85,247,.25)"/>
+        <path d="M24 88 Q28 52 50 48 Q72 52 76 88 Z" fill="#4c1d95"/>
+        <circle cx="50" cy="42" r="18" fill="#ddd6fe"/>
+        <path d="M30 34 L50 20 L70 34 L64 42 H36 Z" fill="#312e81"/>
+        <circle cx="43" cy="43" r="3" fill="#ef4444"/><circle cx="57" cy="43" r="3" fill="#ef4444"/>
+        <path d="M43 52 H57" stroke="#4c1d95" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="78" cy="36" r="8" fill="#a855f7" opacity=".75"/>
+        <text x="78" y="40" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">?</text>
+      </svg>`,
+      // 1: 教条石像
+      `<svg viewBox="0 0 100 100" width="100%" height="100%">
+        <circle cx="50" cy="52" r="38" fill="rgba(56,189,248,.22)"/>
+        <rect x="26" y="28" width="48" height="58" rx="10" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="34" y="38" width="10" height="7" rx="2" fill="#38bdf8"/>
+        <rect x="56" y="38" width="10" height="7" rx="2" fill="#38bdf8"/>
+        <path d="M38 56 H62" stroke="#cbd5e1" stroke-width="3"/>
+        <path d="M32 28 L38 16 L46 28 M54 28 L62 16 L68 28" fill="#64748b"/>
+        <rect x="35" y="68" width="30" height="10" rx="2" fill="#1e293b"/>
+      </svg>`,
+      // 2: 试炼守卫
+      `<svg viewBox="0 0 100 100" width="100%" height="100%">
+        <circle cx="50" cy="52" r="38" fill="rgba(245,158,11,.22)"/>
+        <path d="M25 88 L32 54 H68 L75 88 Z" fill="#92400e"/>
+        <circle cx="50" cy="42" r="17" fill="#fed7aa"/>
+        <path d="M32 38 Q50 18 68 38 Z" fill="#b45309"/>
+        <rect x="38" y="39" width="24" height="7" rx="2" fill="#1e293b"/>
+        <circle cx="44" cy="42.5" r="2" fill="#fde047"/><circle cx="56" cy="42.5" r="2" fill="#fde047"/>
+        <path d="M74 36 L84 74" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M70 46 H82" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      // 3: 纪律铁闸
+      `<svg viewBox="0 0 100 100" width="100%" height="100%">
+        <circle cx="50" cy="52" r="38" fill="rgba(239,68,68,.22)"/>
+        <polygon points="50,16 78,34 72,78 50,90 28,78 22,34" fill="#334155" stroke="#ef4444" stroke-width="2.5"/>
+        <circle cx="41" cy="45" r="4" fill="#ef4444"/><circle cx="59" cy="45" r="4" fill="#ef4444"/>
+        <path d="M38 62 L44 58 L50 62 L56 58 L62 62" fill="none" stroke="#f87171" stroke-width="2.5"/>
+        <rect x="44" y="24" width="12" height="8" rx="2" fill="#ef4444"/>
+      </svg>`,
+      // 4: 终极知识大魔王
+      `<svg viewBox="0 0 100 100" width="100%" height="100%">
+        <circle cx="50" cy="52" r="40" fill="rgba(250,204,21,.25)"/>
+        <path d="M20 88 Q30 48 50 45 Q70 48 80 88 Z" fill="#7f1d1d"/>
+        <circle cx="50" cy="43" r="18" fill="#fecaca"/>
+        <path d="M28 32 L36 14 L50 26 L64 14 L72 32 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="43" cy="43" r="3.2" fill="#b91c1c"/><circle cx="57" cy="43" r="3.2" fill="#b91c1c"/>
+        <path d="M42 54 Q50 50 58 54" fill="none" stroke="#7f1d1d" stroke-width="2.5"/>
+        <polygon points="50,62 54,70 62,70 56,75 58,83 50,78 42,83 44,75 38,70 46,70" fill="#fde047"/>
+      </svg>`
+    ];
+    return designs[idx % designs.length];
+  },
+
+  result: (win) => win ? `
+    <svg viewBox="0 0 130 110" width="100%" height="100%">
+      <circle cx="65" cy="55" r="46" fill="#fef3c7"/>
+      <path d="M42 30 H88 L82 62 Q65 78 48 62 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <path d="M42 36 Q28 36 30 50 Q32 58 45 55" fill="none" stroke="#d97706" stroke-width="3"/>
+      <path d="M88 36 Q102 36 100 50 Q98 58 85 55" fill="none" stroke="#d97706" stroke-width="3"/>
+      <rect x="60" y="68" width="10" height="16" fill="#d97706"/>
+      <rect x="46" y="84" width="38" height="9" rx="3" fill="#92400e"/>
+      <polygon points="65,38 68,45 75,45 69,49 71,56 65,52 59,56 61,49 55,45 62,45" fill="#fff"/>
+    </svg>` : `
+    <svg viewBox="0 0 130 110" width="100%" height="100%">
+      <circle cx="65" cy="55" r="46" fill="#fee2e2"/>
+      <path d="M65 86 C40 68 30 50 36 37 C41 26 55 27 65 38 C75 27 89 26 94 37 C100 50 90 68 65 86 Z" fill="#ef4444"/>
+      <path d="M65 38 L58 52 L69 60 L60 76" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`
+};
+
+/* ===================== 关卡定义 ===================== */
+const STAGES = [
+  { id:0, name:'初心启航站', boss:'迷雾考官', bg:'battle-bg-1', cats:['党的基本理论','路线与重大论断'] },
+  { id:1, name:'旗帜灯塔塔', boss:'教条石像', bg:'battle-bg-2', cats:['四个重要表述','组织与制度'] },
+  { id:2, name:'党员炼金坊', boss:'试炼守卫', bg:'battle-bg-3', cats:['党员义务和权利','发展党员工作'] },
+  { id:3, name:'铁纪防线',   boss:'纪律铁闸', bg:'battle-bg-4', cats:['党的纪律','企业与使命愿景'] },
+  { id:4, name:'申城终极殿', boss:'知识大魔王', bg:'battle-bg-5', cats:['ALL'] }
+];
+
+/* ===================== 音效引擎 ===================== */
+let soundOn = true;
+let audioCtx = null;
+function beep(type){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if(type==='ok'){
+      osc.type='sine'; osc.frequency.setValueAtTime(523,now); osc.frequency.exponentialRampToValueAtTime(784,now+.12);
+      gain.gain.setValueAtTime(.16,now); gain.gain.exponentialRampToValueAtTime(.001,now+.22);
+      osc.start(now); osc.stop(now+.23);
+    }else if(type==='bad'){
+      osc.type='sawtooth'; osc.frequency.setValueAtTime(190,now); osc.frequency.exponentialRampToValueAtTime(95,now+.22);
+      gain.gain.setValueAtTime(.18,now); gain.gain.exponentialRampToValueAtTime(.001,now+.26);
+      osc.start(now); osc.stop(now+.27);
+    }else if(type==='win'){
+      [523,659,784,1046].forEach((f,idx)=>{
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type='triangle'; o.frequency.setValueAtTime(f,now+idx*.09);
+        g.gain.setValueAtTime(.15,now+idx*.09); g.gain.exponentialRampToValueAtTime(.001,now+idx*.09+.25);
+        o.start(now+idx*.09); o.stop(now+idx*.09+.26);
+      });
+    }else{
+      osc.type='triangle'; osc.frequency.setValueAtTime(660,now);
+      gain.gain.setValueAtTime(.12,now); gain.gain.exponentialRampToValueAtTime(.001,now+.12);
+      osc.start(now); osc.stop(now+.13);
+    }
+  }catch(e){}
+}
+
+/* ===================== 本地存档 ===================== */
+const KEY='party_quiz_game_v2';
 let S=load();
+function blank(){return{done:0,right:0,wrong:{},fav:{},bestStage:0,bestScore:0};}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')return Object.assign(blank(),d);}catch(e){}return blank();}
-function blank(){return{done:0,right:0,wrong:{},fav:{}};}
 function save(){localStorage.setItem(KEY,JSON.stringify(S));}
 function wrongIds(){return Object.keys(S.wrong).map(Number).filter(i=>BANK[i]);}
 function favIds(){return Object.keys(S.fav).map(Number).filter(i=>BANK[i]);}
 
-/* ===================== 首页 ===================== */
 const $=id=>document.getElementById(id);
-let mode='seq', session=null, timerId=null;
+let mainTab='game', studyMode='seq', gameScope='campaign', gameDiff='normal', selectedStage=0;
+let session=null, timerId=null, qTimerId=null;
 
 function initSetup(){
   $('totalQ').textContent=BANK.length;
+  $('heroBannerSvg').innerHTML=SVG.heroBanner();
+  renderStageMap();
   refreshStats();
   const cats=['全部模块',...Array.from(new Set(BANK.map(x=>x.c)))];
   $('catSel').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
 }
+
+function renderStageMap(){
+  $('stageMap').innerHTML=STAGES.map((st,i)=>`
+    <div class="stage-node ${selectedStage===i?'on':''}" data-stage="${i}">
+      <div class="s-ico">${SVG.boss(i)}</div>
+      <div class="s-num">第${i+1}关</div>
+      <div class="s-name">${st.name}</div>
+    </div>`).join('');
+}
+
 function refreshStats(){
   $('sDone').textContent=S.done;
   $('sRate').textContent=S.done?Math.round(S.right/S.done*100)+'%':'—';
+  $('sBest').textContent=(S.bestStage||0)+' 关';
   $('sWrong').textContent=wrongIds().length;
 }
-$('modeBox').addEventListener('click',e=>{
-  const el=e.target.closest('.mode'); if(!el)return;
-  [...$('modeBox').children].forEach(m=>m.classList.remove('on'));
-  el.classList.add('on'); mode=el.dataset.mode;
-  $('catField').classList.toggle('hidden',mode==='wrong');
-  $('numField').classList.toggle('hidden',mode==='wrong'||mode==='exam');
-  $('timeField').classList.toggle('hidden',mode!=='exam');
-  $('favBtn').classList.toggle('hidden',mode==='wrong');
-  $('startBtn').textContent = mode==='exam'?'开始考试':'开始练习';
+
+/* 顶部模式切换 */
+$('mainTabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab'); if(!t) return;
+  [...$('mainTabs').children].forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');
+  mainTab=t.dataset.tab;
+  $('panelGame').classList.toggle('hidden',mainTab!=='game');
+  $('panelStudy').classList.toggle('hidden',mainTab!=='study');
 });
 
-function buildSession(){
-  const cat=$('catSel').value, n=parseInt($('numSel').value)||0;
-  let ids=BANK.map((_,i)=>i);
-  if(mode==='wrong') ids=wrongIds();
-  else if(cat!=='全部模块') ids=ids.filter(i=>BANK[i].c===cat);
-  if(mode==='random'||mode==='exam') ids=shuffle(ids.slice());
-  if(n>0) ids=ids.slice(0,n);
-  return {mode,ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),
-          t0:Date.now(),limit:mode==='exam'?(parseInt($('timeSel').value)||15)*60:0};
-}
+/* 关卡地图点击 */
+$('stageMap').addEventListener('click',e=>{
+  const node=e.target.closest('.stage-node'); if(!node) return;
+  selectedStage=+node.dataset.stage;
+  renderStageMap();
+  $('selStageLabel').textContent='挑战第'+(selectedStage+1)+'关';
+  // 自动选中“指定单关”
+  [...$('diffBox').children].forEach(m=>m.classList.toggle('on',m.dataset.diff==='stage'));
+  gameDiff='stage';
+});
+
+$('gameScopeBox').addEventListener('click',e=>{
+  const el=e.target.closest('.mode'); if(!el) return;
+  [...$('gameScopeBox').children].forEach(m=>m.classList.remove('on'));
+  el.classList.add('on'); gameScope=el.dataset.scope;
+});
+
+$('diffBox').addEventListener('click',e=>{
+  const el=e.target.closest('.mode'); if(!el) return;
+  [...$('diffBox').children].forEach(m=>m.classList.remove('on'));
+  el.classList.add('on'); gameDiff=el.dataset.diff;
+});
+
+$('modeBox').addEventListener('click',e=>{
+  const el=e.target.closest('.mode'); if(!el) return;
+  [...$('modeBox').children].forEach(m=>m.classList.remove('on'));
+  el.classList.add('on'); studyMode=el.dataset.mode;
+  $('catField').classList.toggle('hidden',studyMode==='wrong');
+  $('numField').classList.toggle('hidden',studyMode==='wrong'||studyMode==='exam');
+  $('timeField').classList.toggle('hidden',studyMode!=='exam');
+  $('favBtn').classList.toggle('hidden',studyMode==='wrong');
+  $('startBtn').textContent=studyMode==='exam'?'开始考试':'开始练习';
+});
+
+$('soundBtn').onclick=()=>{ soundOn=!soundOn; $('soundBtn').textContent=soundOn?'🔊 音效':'🔇 静音'; };
+$('ruleBtn').onclick=()=>$('ruleModal').classList.remove('hidden');
+$('closeRuleBtn').onclick=()=>$('ruleModal').classList.add('hidden');
+$('ruleModal').onclick=e=>{ if(e.target===$('ruleModal')) $('ruleModal').classList.add('hidden'); };
+
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
+/* ===================== 构建游戏队列 ===================== */
+function getIdsByCats(cats){
+  if(cats.includes('ALL')) return shuffle(BANK.map((_,i)=>i)).slice(0,12);
+  return BANK.map((q,i)=>cats.includes(q.c)?i:-1).filter(i=>i>=0);
+}
+
+$('startGameBtn').onclick=()=>{
+  let queue=[]; // [{id, stageIdx}]
+  if(gameDiff==='stage'){
+    const ids=getIdsByCats(STAGES[selectedStage].cats);
+    queue=ids.map(id=>({id,stageIdx:selectedStage}));
+  }else if(gameScope==='quick'){
+    const picks=[0,2,4];
+    picks.forEach(si=>{
+      const ids=shuffle(getIdsByCats(STAGES[si].cats)).slice(0,5);
+      ids.forEach(id=>queue.push({id,stageIdx:si}));
+    });
+  }else{
+    // 5关全通：前4关对应全题库61题 + 第5关10题大考
+    [0,1,2,3].forEach(si=>{
+      getIdsByCats(STAGES[si].cats).forEach(id=>queue.push({id,stageIdx:si}));
+    });
+    shuffle(BANK.map((_,i)=>i)).slice(0,10).forEach(id=>queue.push({id,stageIdx:4}));
+  }
+
+  // 计算每关 Boss 血量（等于该关题目数）
+  const bossMax={};
+  queue.forEach(it=>{ bossMax[it.stageIdx]=(bossMax[it.stageIdx]||0)+1; });
+
+  const dmgMap={ normal:20, hard:30, chill:15, stage:20 };
+  const secMap={ normal:25, hard:15, chill:0, stage:25 };
+
+  session={
+    isGame:true,
+    queue,
+    ids:queue.map(x=>x.id),
+    idx:0,
+    ans:new Array(queue.length).fill(null),
+    submitted:new Array(queue.length).fill(false),
+    eliminated:new Array(queue.length).fill(null),
+    t0:Date.now(),
+    hp:100,
+    maxHp:100,
+    dmg:dmgMap[gameDiff]||20,
+    secLimit:secMap[gameDiff]||0,
+    secLeft:secMap[gameDiff]||0,
+    combo:0,
+    maxCombo:0,
+    score:0,
+    items:{ elim:2, shield:2, heal:2 },
+    shieldOn:false,
+    bossMax,
+    bossHp:Object.assign({},bossMax),
+    stagesCleared:0,
+    gameOver:false,
+    wrongInRun:[]
+  };
+  show('pageQuiz');
+  renderQ();
+};
+
+/* ===================== 经典练习启动 ===================== */
+function buildStudySession(){
+  const cat=$('catSel').value, n=parseInt($('numSel').value)||0;
+  let ids=BANK.map((_,i)=>i);
+  if(studyMode==='wrong') ids=wrongIds();
+  else if(cat!=='全部模块') ids=ids.filter(i=>BANK[i].c===cat);
+  if(studyMode==='random'||studyMode==='exam') ids=shuffle(ids.slice());
+  if(n>0) ids=ids.slice(0,n);
+  return {isGame:false,mode:studyMode,ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),
+          eliminated:new Array(ids.length).fill(null),t0:Date.now(),limit:studyMode==='exam'?(parseInt($('timeSel').value)||15)*60:0};
+}
+
 $('startBtn').onclick=()=>{
-  session=buildSession();
-  if(!session.ids.length){alert(mode==='wrong'?'错题本还是空的，先去练几题吧～':'该模块暂无题目');return;}
+  session=buildStudySession();
+  if(!session.ids.length){alert(studyMode==='wrong'?'错题本还是空的，先去练几题吧～':'该模块暂无题目');return;}
   show('pageQuiz'); renderQ();
-  if(session.limit) startTimer();
+  if(session.limit) startExamTimer();
 };
 $('favBtn').onclick=()=>{
   const ids=favIds();
   if(!ids.length){alert('还没有收藏的题目，答题时可点“☆ 收藏本题”');return;}
-  session={mode:'seq',ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),t0:Date.now(),limit:0};
+  session={isGame:false,mode:'seq',ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),
+           eliminated:new Array(ids.length).fill(null),t0:Date.now(),limit:0};
   show('pageQuiz'); renderQ();
 };
 $('resetBtn').onclick=()=>{
@@ -341,10 +874,8 @@ $('resetBtn').onclick=()=>{
   S=blank();save();refreshStats();
 };
 
-/* ===================== 答题 ===================== */
-function show(id){['pageSetup','pageQuiz','pageResult'].forEach(p=>$(p).classList.toggle('hidden',p!==id));window.scrollTo(0,0);}
-
-function startTimer(){
+/* ===================== 计时器 ===================== */
+function startExamTimer(){
   clearInterval(timerId);
   timerId=setInterval(()=>{
     const left=session.limit-Math.floor((Date.now()-session.t0)/1000);
@@ -353,17 +884,177 @@ function startTimer(){
   },1000);
 }
 
-function renderQ(){
+function startQuestionTimer(){
+  clearInterval(qTimerId);
+  if(!session.isGame||!session.secLimit){
+    $('qTimer').className='';
+    $('qTimer').textContent=BANK[session.ids[session.idx]].c;
+    return;
+  }
+  session.secLeft=session.secLimit;
+  const update=()=>{
+    const el=$('qTimer');
+    el.className='timer-pill'+(session.secLeft<=6?' urgent':'');
+    el.textContent='⏱️ '+session.secLeft+'s';
+  };
+  update();
+  qTimerId=setInterval(()=>{
+    if(session.submitted[session.idx]){clearInterval(qTimerId);return;}
+    session.secLeft--;
+    update();
+    if(session.secLeft<=0){
+      clearInterval(qTimerId);
+      handleTimeout();
+    }
+  },1000);
+}
+
+function handleTimeout(){
+  const i=session.idx;
+  session.submitted[i]=true;
+  if(!session.ans[i]) session.ans[i]=[];
+  applyBattleResult(i,false,true);
+  renderQ(true);
+}
+
+/* ===================== 战斗与动画反馈 ===================== */
+function spawnFloat(boxId, text, cls){
+  const box=$(boxId);
+  const el=document.createElement('div');
+  el.className='dmg-float '+cls;
+  el.textContent=text;
+  box.appendChild(el);
+  setTimeout(()=>el.remove(),900);
+}
+
+function applyBattleResult(i, ok, isTimeout=false){
+  const id=session.ids[i], q=BANK[id];
+  const stIdx=session.queue[i].stageIdx;
+  S.done++;
+  if(ok){
+    S.right++;
+    session.combo++;
+    if(session.combo>session.maxCombo) session.maxCombo=session.combo;
+    const bonus = session.combo>=3 ? 50 : 0;
+    session.score += 100 + bonus + (session.combo*10);
+    session.bossHp[stIdx] = Math.max(0, session.bossHp[stIdx]-1);
+    if(session.bossHp[stIdx]===0) session.stagesCleared++;
+
+    // 每3连击回血 +10 HP
+    let healed=0;
+    if(session.combo>0 && session.combo%3===0 && session.hp<session.maxHp){
+      const old=session.hp;
+      session.hp=Math.min(session.maxHp, session.hp+10);
+      healed=session.hp-old;
+    }
+
+    beep(session.combo>=3?'win':'ok');
+    $('playerSvgWrap').innerHTML=SVG.player(session.combo>=3?'combo':'win');
+    $('playerSvgWrap').classList.add('anim-lunge-r');
+    $('bossSvgWrap').classList.add('anim-shake');
+    setTimeout(()=>{
+      $('playerSvgWrap').classList.remove('anim-lunge-r');
+      $('bossSvgWrap').classList.remove('anim-shake');
+    },450);
+    spawnFloat('bossBox', session.combo>=3 ? '暴击 -1!' : '-1 HP', 'dmg-ok');
+    if(healed>0) spawnFloat('playerBox', '+'+healed+' HP', 'dmg-heal');
+  }else{
+    S.wrong[id]=(S.wrong[id]||0)+1;
+    session.wrongInRun.push({id, my:session.ans[i]||[]});
+    session.combo=0;
+
+    if(session.shieldOn){
+      session.shieldOn=false;
+      beep('click');
+      spawnFloat('playerBox','🛡️ 护盾格挡!','dmg-heal');
+    }else{
+      const dmg = isTimeout ? 15 : session.dmg;
+      session.hp = Math.max(0, session.hp - dmg);
+      beep('bad');
+      $('hitFlash').classList.add('on');
+      setTimeout(()=>$('hitFlash').classList.remove('on'),180);
+      $('playerSvgWrap').innerHTML=SVG.player('hurt');
+      $('bossSvgWrap').classList.add('anim-lunge-l');
+      $('playerSvgWrap').classList.add('anim-shake');
+      setTimeout(()=>{
+        $('bossSvgWrap').classList.remove('anim-lunge-l');
+        $('playerSvgWrap').classList.remove('anim-shake');
+      },450);
+      spawnFloat('playerBox', (isTimeout?'超时 ':'-')+dmg+' HP', 'dmg-bad');
+      if(session.hp<=0) session.gameOver=true;
+    }
+  }
+  save();
+}
+
+/* ===================== 页面渲染 ===================== */
+function show(id){
+  ['pageSetup','pageQuiz','pageResult'].forEach(p=>$(p).classList.toggle('hidden',p!==id));
+  window.scrollTo(0,0);
+}
+
+function renderBattleHud(){
+  const g=session.isGame;
+  $('battleStage').classList.toggle('hidden',!g);
+  $('itemsBar').classList.toggle('hidden',!g);
+  if(!g) return;
+
+  const stIdx=session.queue[session.idx].stageIdx;
+  const st=STAGES[stIdx];
+  $('battleStage').className='battle-stage '+st.bg;
+  $('stageTitlePill').textContent=`第${stIdx+1}关 · ${st.name}`;
+  $('scorePill').textContent=`🏅 ${session.score} 分`;
+
+  if(session.combo>=2){
+    $('comboPill').classList.remove('hidden');
+    $('comboPill').textContent=`🔥 ${session.combo} 连击!`;
+  }else{
+    $('comboPill').classList.add('hidden');
+  }
+
+  // 玩家状态
+  const hpPct=Math.round(session.hp/session.maxHp*100);
+  $('playerHpBar').style.width=hpPct+'%';
+  $('playerHpBar').className='hp-fill hp-player'+(hpPct<=30?' low':hpPct<=60?' mid':'');
+  $('playerHpText').textContent=`❤️ ${session.hp} / ${session.maxHp}`;
+  if(!session.submitted[session.idx]){
+    $('playerSvgWrap').innerHTML=SVG.player(session.combo>=3?'combo':'normal');
+  }
+  if(session.shieldOn){
+    $('playerSvgWrap').insertAdjacentHTML('beforeend','<div class="shield-aura"></div>');
+  }
+
+  // Boss 状态
+  const bMax=session.bossMax[stIdx]||1, bCur=session.bossHp[stIdx];
+  $('bossName').textContent=st.boss;
+  $('bossHpBar').style.width=Math.round(bCur/bMax*100)+'%';
+  $('bossHpText').textContent=`💀 ${bCur} / ${bMax}`;
+  $('bossSvgWrap').innerHTML=SVG.boss(stIdx);
+
+  // 道具按钮
+  const sub=session.submitted[session.idx];
+  $('cnt5050').textContent=session.items.elim;
+  $('cntShield').textContent=session.items.shield;
+  $('cntHeal').textContent=session.items.heal;
+  $('item5050').disabled = sub || session.items.elim<=0 || !!session.eliminated[session.idx];
+  $('itemShield').disabled = sub || session.items.shield<=0 || session.shieldOn;
+  $('itemShield').classList.toggle('active-shield',session.shieldOn);
+  $('itemHeal').disabled = sub || session.items.heal<=0 || session.hp>=session.maxHp;
+}
+
+function renderQ(skipTimerReset=false){
   const i=session.idx, q=BANK[session.ids[i]], sub=session.submitted[i];
   $('qIndex').textContent=`第 ${i+1} / ${session.ids.length} 题`;
   $('qBar').style.width=((i+1)/session.ids.length*100)+'%';
-  if(!session.limit) $('qTimer').textContent=q.c;
+  if(!session.isGame && !session.limit) $('qTimer').textContent=q.c;
   $('qType').textContent=q.t==='m'?'多选':(q.t==='n'?'填空':'单选');
   $('qStem').textContent=q.q;
 
   const cur=session.ans[i]||[];
+  const elim=session.eliminated[i]||[];
   $('qOpts').innerHTML=q.o.map((o,k)=>{
     let cls='opt';
+    if(elim.includes(k)) cls+=' eliminated';
     if(sub){
       cls+=' disabled';
       if(q.a.includes(k)) cls+=' right';
@@ -376,84 +1067,174 @@ function renderQ(){
   $('favToggle').classList.toggle('on',!!S.fav[session.ids[i]]);
   $('favToggle').textContent=(S.fav[session.ids[i]]?'★ 已收藏':'☆ 收藏本题');
   $('showExp').style.display=sub?'none':'';
-  $('nextBtn').textContent = sub ? (i===session.ids.length-1?'查看成绩':'下一题') : '提交答案';
-  $('prevBtn').style.display = i>0?'':'none';
-  window.scrollTo(0,0);
+
+  if(session.isGame){
+    $('nextBtn').textContent = sub
+      ? (session.gameOver ? '💔 生命归零 · 查看战绩' : (i===session.ids.length-1?'🏆 查看通关战绩':'⚔️ 下一题'))
+      : '⚔️ 出招答题';
+    $('prevBtn').style.display='none';
+  }else{
+    $('nextBtn').textContent = sub ? (i===session.ids.length-1?'查看成绩':'下一题') : '提交答案';
+    $('prevBtn').style.display = i>0?'':'none';
+  }
+
+  renderBattleHud();
+  if(!skipTimerReset && !sub && session.isGame) startQuestionTimer();
 }
 
+/* 道具逻辑 */
+$('item5050').onclick=()=>{
+  const i=session.idx, q=BANK[session.ids[i]];
+  if(session.items.elim<=0||session.submitted[i]||session.eliminated[i]) return;
+  const wrongOpts=q.o.map((_,k)=>k).filter(k=>!q.a.includes(k));
+  const dropCount = q.t==='m' ? Math.min(1,wrongOpts.length) : Math.min(2,wrongOpts.length);
+  session.eliminated[i]=shuffle(wrongOpts).slice(0,dropCount);
+  session.ans[i]=(session.ans[i]||[]).filter(k=>!session.eliminated[i].includes(k));
+  session.items.elim--;
+  beep('click');
+  renderQ(true);
+};
+
+$('itemShield').onclick=()=>{
+  if(session.items.shield<=0||session.submitted[session.idx]||session.shieldOn) return;
+  session.items.shield--;
+  session.shieldOn=true;
+  beep('click');
+  renderBattleHud();
+};
+
+$('itemHeal').onclick=()=>{
+  if(session.items.heal<=0||session.hp>=session.maxHp) return;
+  session.items.heal--;
+  const old=session.hp;
+  session.hp=Math.min(session.maxHp,session.hp+25);
+  beep('ok');
+  spawnFloat('playerBox','+'+(session.hp-old)+' HP','dmg-heal');
+  renderBattleHud();
+};
+
+/* 选项点击 */
 $('qOpts').addEventListener('click',e=>{
   const el=e.target.closest('.opt'); if(!el)return;
   const i=session.idx, q=BANK[session.ids[i]];
-  if(session.submitted[i])return;
+  if(session.submitted[i] || el.classList.contains('eliminated')) return;
   const k=+el.dataset.k; let cur=session.ans[i]||[];
   if(q.t==='m'){ cur=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]; }
   else cur=[k];
-  session.ans[i]=cur; renderQ();
+  session.ans[i]=cur;
+  renderQ(true);
 });
-$('showExp').onclick=()=>{
-  const i=session.idx, q=BANK[session.ids[i]];
-  if(!(session.ans[i]||[]).length){alert('请先选择一个答案');return;}
+
+function submitCurrent(i){
+  if(!(session.ans[i]||[]).length){alert('请先选择一个答案');return false;}
+  clearInterval(qTimerId);
   session.submitted[i]=true;
-  record(i); renderQ();
-};
+  const id=session.ids[i], q=BANK[id], cur=session.ans[i]||[];
+  const ok = cur.length===q.a.length && q.a.every(x=>cur.includes(x));
+  if(session.isGame){
+    applyBattleResult(i,ok,false);
+  }else{
+    S.done++; if(ok)S.right++; else S.wrong[id]=(S.wrong[id]||0)+1;
+    save();
+  }
+  renderQ(true);
+  return true;
+}
+
+$('showExp').onclick=()=>submitCurrent(session.idx);
 $('favToggle').onclick=()=>{
   const id=session.ids[session.idx];
   if(S.fav[id])delete S.fav[id];else S.fav[id]=1;
-  save();renderQ();
+  save(); renderQ(true);
 };
+
 $('nextBtn').onclick=()=>{
   const i=session.idx;
   if(!session.submitted[i]){
-    if(!(session.ans[i]||[]).length){alert('请先选择一个答案');return;}
-    session.submitted[i]=true; record(i); renderQ();
+    submitCurrent(i);
     return;
   }
-  if(i===session.ids.length-1){finish();return;}
-  session.idx++; renderQ();
+  if((session.isGame && session.gameOver) || i===session.ids.length-1){
+    finish(); return;
+  }
+  session.idx++;
+  renderQ();
 };
-$('prevBtn').onclick=()=>{ if(session.idx>0){session.idx--;renderQ();} };
-$('quitBtn').onclick=()=>{ if(confirm('退出本次练习？进度将不保存')){clearInterval(timerId);show('pageSetup');initSetup();} };
 
-function record(i){
-  const id=session.ids[i], q=BANK[id], cur=session.ans[i]||[];
-  const ok = cur.length===q.a.length && q.a.every(x=>cur.includes(x));
-  S.done++; if(ok)S.right++; else S.wrong[id]=(S.wrong[id]||0)+1;
-  if(ok && S.wrong[id] && session.mode!=='wrong'){ /* 答对不自动移出错题本，重做时再清 */ }
-  save();refreshStats();
-}
+$('prevBtn').onclick=()=>{ if(!session.isGame && session.idx>0){session.idx--;renderQ(true);} };
+$('quitBtn').onclick=()=>{
+  if(confirm('退出本次答题？当前进度将不保存')){
+    clearInterval(timerId); clearInterval(qTimerId);
+    show('pageSetup'); initSetup();
+  }
+};
 
-/* ===================== 结果 ===================== */
+/* ===================== 结算页 ===================== */
 function finish(){
-  clearInterval(timerId);
-  const total=session.ids.length;
-  let right=0; const wrongList=[];
+  clearInterval(timerId); clearInterval(qTimerId);
+  let right=0, wrongs=[];
+  const answeredCount = session.submitted.filter(Boolean).length || session.ids.length;
   session.ids.forEach((id,i)=>{
+    if(!session.submitted[i]) return;
     const q=BANK[id], cur=session.ans[i]||[];
     const ok=cur.length===q.a.length && q.a.every(x=>cur.includes(x));
-    if(ok){right++; if(session.mode==='wrong') delete S.wrong[id];}
-    else wrongList.push({q,cur});
+    if(ok) right++; else wrongs.push({q,my:cur});
   });
-  save();refreshStats();
-  const rate=Math.round(right/total*100);
-  $('rScore').textContent=rate;
-  $('rLevel').textContent = rate>=90?'优秀！基础很扎实 🎉':rate>=75?'良好，再巩固一下错题 👍':rate>=60?'及格，错题要多看两遍 💪':'需要加强，建议先过一遍知识要点 📖';
-  $('rTotal').textContent=total;
-  $('rRight').textContent=right;
-  $('rWrong').textContent=total-right;
-  $('rTime').textContent=Math.max(1,Math.round((Date.now()-session.t0)/60000))+'′';
-  $('wrongTitle').textContent=wrongList.length?`错题回顾（${wrongList.length}）`:'太棒了，本次没有错题 🎊';
-  $('wrongList').innerHTML=wrongList.length?wrongList.map(w=>{
-    const my=w.cur.length?w.cur.map(k=>'ABCD'[k]).join(''):'未作答';
-    return `<div class="wrong-item"><div class="q">${w.q.q}</div>
-      <div class="a">正确答案：<b>${w.q.a.map(k=>'ABCD'[k]).join('')}</b> ｜ 你的作答：<em>${my}</em></div>
-      <div class="a" style="color:#666">${w.q.e}</div></div>`;
-  }).join(''):'<div style="color:var(--gray);font-size:14px">连续答对可保持状态，试试“随机练习”检验记忆效果。</div>';
+
+  const used=Math.max(1,Math.round((Date.now()-session.t0)/1000));
+  if(session.isGame){
+    const win = !session.gameOver;
+    if(win){
+      S.bestStage = Math.max(S.bestStage||0, session.stagesCleared || 1);
+      S.bestScore = Math.max(S.bestScore||0, session.score);
+      save();
+      beep('win');
+    }
+    $('resultIllu').classList.remove('hidden');
+    $('resultIllu').innerHTML=SVG.result(win);
+    $('rScore').textContent=session.score;
+    $('rScore').style.color=win?'var(--gold)':'var(--bad)';
+    $('rLevel').textContent=win
+      ? (session.hp>=80?'🏆 五星党建先锋 · 完美通关！':'🎖️ 闯关成功 · 知识卫士！')
+      : '💔 生命值耗尽 · 差点就赢了，复盘错题再战！';
+    $('rTotal').textContent=answeredCount;
+    $('rRight').textContent=right;
+    $('rWrong').textContent=wrongs.length;
+    $('rExtraLabel').innerHTML=`最高连击<b id="rTime">${session.maxCombo}x</b>`;
+  }else{
+    const score=Math.round(right/session.ids.length*100);
+    $('resultIllu').classList.add('hidden');
+    $('rScore').textContent=score;
+    $('rScore').style.color='var(--red)';
+    $('rLevel').textContent=score>=90?'优秀！掌握非常扎实':score>=75?'良好，重点再过一遍错题':score>=60?'及格，建议巩固薄弱模块':'继续加油，用错题重做多练几遍';
+    $('rTotal').textContent=session.ids.length;
+    $('rRight').textContent=right;
+    $('rWrong').textContent=wrongs.length;
+    $('rExtraLabel').innerHTML=`用时<b id="rTime">${Math.floor(used/60)}′${String(used%60).padStart(2,'0')}″</b>`;
+  }
+
+  $('wrongTitle').textContent=wrongs.length?`本局错题回顾（${wrongs.length}）`:'本局全部答对 🎉';
+  $('wrongList').innerHTML=wrongs.length?wrongs.map((w,n)=>`
+    <div class="wrong-item">
+      <div class="q">${n+1}. ${w.q.q}</div>
+      <div class="a">正确答案：${w.q.a.map(x=>'ABCD'[x]+'.'+w.q.o[x]).join('、')}　<em>（你的：${w.my.length?w.my.map(x=>'ABCD'[x]).join(''):'未选'}）</em></div>
+      <div style="color:var(--gray);font-size:12.5px;margin-top:3px;">${w.q.e}</div>
+    </div>`).join(''):'<div style="text-align:center;color:var(--ok);padding:12px;">没有错题，表现出色！</div>';
+
   show('pageResult');
 }
-$('againBtn').onclick=()=>{session=buildSession();show('pageQuiz');renderQ();if(session.limit)startTimer();};
-$('redoWrongBtn').onclick=()=>{mode='wrong';session=buildSession();
-  if(!session.ids.length){alert('错题本已清空啦！');show('pageSetup');initSetup();return;}
-  show('pageQuiz');renderQ();};
+
+$('againBtn').onclick=()=>{
+  if(session.isGame) $('startGameBtn').click();
+  else $('startBtn').click();
+};
+$('redoWrongBtn').onclick=()=>{
+  const ids=wrongIds();
+  if(!ids.length){alert('目前没有错题～');return;}
+  session={isGame:false,mode:'wrong',ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),
+           eliminated:new Array(ids.length).fill(null),t0:Date.now(),limit:0};
+  show('pageQuiz'); renderQ();
+};
 $('homeBtn').onclick=()=>{show('pageSetup');initSetup();};
 
 initSetup();
