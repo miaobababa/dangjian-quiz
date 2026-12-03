@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>党建知识答题练习</title>
+<style>
+  :root{
+    --red:#c62828; --red-d:#9e1c1c; --red-l:#ffebee;
+    --gold:#d4a017; --text:#222; --gray:#777; --line:#eee;
+    --ok:#2e7d32; --ok-bg:#e8f5e9; --bad:#c62828; --bad-bg:#ffebee;
+    --bg:#f5f6f8; --card:#fff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.6;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 40px;}
+  /* 顶栏 */
+  header{background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;
+    padding:20px 16px 18px;text-align:center;box-shadow:0 2px 10px rgba(158,28,28,.25);}
+  header h1{margin:0;font-size:20px;letter-spacing:1px;}
+  header p{margin:6px 0 0;font-size:12.5px;opacity:.9;}
+  .stats{display:flex;justify-content:center;gap:22px;margin-top:12px;font-size:12.5px;}
+  .stats b{display:block;font-size:18px;margin-top:2px;}
+  /* 卡片 */
+  .card{background:var(--card);border-radius:14px;padding:16px;margin-top:14px;
+    box-shadow:0 1px 6px rgba(0,0,0,.05);}
+  .sec-title{font-size:15px;font-weight:700;color:var(--red-d);margin:20px 4px 0;
+    padding-left:9px;border-left:4px solid var(--red);}
+  /* 模式按钮 */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .mode{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 10px;
+    text-align:center;cursor:pointer;transition:.15s;}
+  .mode:active{transform:scale(.97);}
+  .mode.on{border-color:var(--red);background:var(--red-l);}
+  .mode .t{font-weight:700;font-size:15px;}
+  .mode .d{font-size:11.5px;color:var(--gray);margin-top:3px;}
+  .field{margin-top:12px;}
+  .field label{font-size:13px;color:var(--gray);}
+  select,input[type=text]{width:100%;margin-top:6px;padding:11px 12px;font-size:15px;
+    border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);
+    outline:none;-webkit-appearance:none;}
+  select:focus,input:focus{border-color:var(--red);}
+  .btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;
+    background:var(--red);color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;cursor:pointer;}
+  .btn:active{background:var(--red-d);}
+  .btn.ghost{background:#fff;color:var(--red-d);border:1.5px solid var(--red);}
+  .btn.gray{background:#fff;color:var(--gray);border:1.5px solid var(--line);}
+  .row2{display:flex;gap:10px;}
+  .row2 .btn{margin-top:14px;}
+  /* 答题区 */
+  .qhead{display:flex;align-items:center;justify-content:space-between;
+    font-size:12.5px;color:var(--gray);margin:16px 4px 0;}
+  .bar{height:5px;background:#e6e6e6;border-radius:4px;margin:8px 4px 0;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--red);border-radius:4px;transition:width .3s;}
+  .qtype{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;
+    background:var(--red-l);color:var(--red-d);margin-right:6px;vertical-align:1px;}
+  .qtext{font-size:17px;font-weight:600;line-height:1.65;margin:10px 0 4px;}
+  .opts{margin-top:12px;}
+  .opt{display:flex;align-items:flex-start;gap:9px;border:1.5px solid var(--line);
+    border-radius:11px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s;background:#fff;}
+  .opt:active{transform:scale(.99);}
+  .opt .k{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:#f0f0f0;color:#666;
+    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .opt .v{font-size:15px;}
+  .opt.sel{border-color:var(--red);background:var(--red-l);}
+  .opt.sel .k{background:var(--red);color:#fff;}
+  .opt.right{border-color:var(--ok);background:var(--ok-bg);}
+  .opt.right .k{background:var(--ok);color:#fff;}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg);}
+  .opt.wrong .k{background:var(--bad);color:#fff;}
+  .opt.disabled{cursor:default;}
+  .expl{margin-top:6px;padding:12px;border-radius:11px;background:#fafafa;border:1px dashed #ddd;font-size:14px;}
+  .expl b{color:var(--red-d);}
+  .toggles{display:flex;gap:10px;margin-top:12px;font-size:12.5px;color:var(--gray);}
+  .toggles span{flex:1;text-align:center;padding:8px;border:1px solid var(--line);border-radius:9px;}
+  .toggles span.on{background:var(--red-l);border-color:var(--red);color:var(--red-d);font-weight:600;}
+  /* 结果页 */
+  .score{text-align:center;padding:18px 10px 6px;}
+  .score .num{font-size:52px;font-weight:800;color:var(--red);line-height:1;}
+  .score .lv{font-size:15px;margin-top:8px;color:var(--gray);}
+  .kv{display:flex;justify-content:space-around;text-align:center;margin-top:14px;
+    padding-top:14px;border-top:1px dashed var(--line);}
+  .kv div{font-size:12px;color:var(--gray);}
+  .kv b{display:block;font-size:20px;color:var(--text);}
+  .wrong-item{border-bottom:1px solid var(--line);padding:11px 0;font-size:14px;}
+  .wrong-item:last-child{border:0;}
+  .wrong-item .q{font-weight:600;}
+  .wrong-item .a{color:var(--ok);font-size:13px;margin-top:4px;}
+  .wrong-item .a em{color:var(--bad);font-style:normal;}
+  .tip{font-size:12px;color:var(--gray);text-align:center;margin-top:18px;line-height:1.7;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>党建知识答题练习</h1>
+  <p>依据培训“知识要点”整理 · 共 <span id="totalQ">0</span> 题</p>
+  <div class="stats">
+    <div>累计答题<b id="sDone">0</b></div>
+    <div>正确率<b id="sRate">—</b></div>
+    <div>错题本<b id="sWrong">0</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ========== 首页设置 ========== -->
+  <div id="pageSetup">
+    <div class="sec-title">练习模式</div>
+    <div class="card">
+      <div class="modes" id="modeBox">
+        <div class="mode on" data-mode="seq"><div class="t">顺序练习</div><div class="d">按知识模块逐题学</div></div>
+        <div class="mode" data-mode="random"><div class="t">随机练习</div><div class="d">打乱顺序随时抽</div></div>
+        <div class="mode" data-mode="exam"><div class="t">模拟考试</div><div class="d">限时交卷出成绩</div></div>
+        <div class="mode" data-mode="wrong"><div class="t">错题重做</div><div class="d">只做做错的题</div></div>
+      </div>
+
+      <div class="field" id="catField">
+        <label>知识模块</label>
+        <select id="catSel"></select>
+      </div>
+      <div class="field" id="numField">
+        <label>本次题量</label>
+        <select id="numSel">
+          <option value="10">10 题</option>
+          <option value="20" selected>20 题</option>
+          <option value="30">30 题</option>
+          <option value="0">全部题目</option>
+        </select>
+      </div>
+      <div class="field" id="timeField">
+        <label>考试时长</label>
+        <select id="timeSel">
+          <option value="10">10 分钟</option>
+          <option value="15" selected>15 分钟</option>
+          <option value="20">20 分钟</option>
+        </select>
+      </div>
+      <button class="btn" id="startBtn">开始练习</button>
+      <div class="row2">
+        <button class="btn ghost" id="favBtn">收藏练习</button>
+        <button class="btn gray" id="resetBtn">清空记录</button>
+      </div>
+    </div>
+    <p class="tip">题目依据培训现场图片内容整理，仅供学习参考<br>答案以最新《中国共产党章程》及官方文件为准</p>
+  </div>
+
+  <!-- ========== 答题页 ========== -->
+  <div id="pageQuiz" class="hidden">
+    <div class="qhead">
+      <span id="qIndex">第 1 / 20 题</span>
+      <span id="qTimer"></span>
+    </div>
+    <div class="bar"><i id="qBar" style="width:5%"></i></div>
+
+    <div class="card">
+      <div class="qtext"><span class="qtype" id="qType">单选</span><span id="qStem"></span></div>
+      <div class="opts" id="qOpts"></div>
+      <div id="qExplWrap"></div>
+      <div class="toggles">
+        <span id="favToggle">☆ 收藏本题</span>
+        <span id="showExp">💡 显示解析</span>
+      </div>
+    </div>
+
+    <button class="btn" id="nextBtn">提交答案</button>
+    <div class="row2">
+      <button class="btn ghost" id="quitBtn">退出</button>
+      <button class="btn gray" id="prevBtn">上一题</button>
+    </div>
+  </div>
+
+  <!-- ========== 结果页 ========== -->
+  <div id="pageResult" class="hidden">
+    <div class="card">
+      <div class="score">
+        <div class="num" id="rScore">0</div>
+        <div class="lv" id="rLevel"></div>
+      </div>
+      <div class="kv">
+        <div>总题数<b id="rTotal">0</b></div>
+        <div>答对<b id="rRight" style="color:var(--ok)">0</b></div>
+        <div>答错<b id="rWrong" style="color:var(--bad)">0</b></div>
+        <div>用时<b id="rTime">0′</b></div>
+      </div>
+    </div>
+
+    <div class="sec-title" id="wrongTitle">错题回顾</div>
+    <div class="card" id="wrongList"></div>
+
+    <button class="btn" id="againBtn">再练一组</button>
+    <div class="row2">
+      <button class="btn ghost" id="redoWrongBtn">只做错题</button>
+      <button class="btn gray" id="homeBtn">返回首页</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ===================== 题库 ===================== */
+const BANK = [
+/* 1 党的基本理论 */
+{c:"党的基本理论",t:"s",q:"中国共产党最根本的党内法规、管党治党的总规矩是（　）。",o:["《中华人民共和国宪法》","《中国共产党章程》","《关于新形势下党内政治生活的若干准则》","《中国共产党纪律处分条例》"],a:1,e:"党章是最根本的党内法规，是管党治党的总规矩。"},
+{c:"党的基本理论",t:"s",q:"中国共产党的性质是：中国工人阶级的先锋队，同时是（　）的先锋队。",o:["中国人民和中华民族","全体社会主义劳动者","广大知识分子","各界爱国人士"],a:0,e:"中国共产党是中国工人阶级的先锋队，同时是中国人民和中华民族的先锋队。"},
+{c:"党的基本理论",t:"s",q:"中国共产党的宗旨是（　）。",o:["实现共产主义","实事求是","全心全意为人民服务","群众路线"],a:2,e:"党的宗旨是全心全意为人民服务。"},
+{c:"党的基本理论",t:"s",q:"我们党的最大政治优势是（　），党执政后的最大危险是脱离群众。",o:["理论联系实际","密切联系群众","批评与自我批评","民主集中制"],a:1,e:"最大政治优势是密切联系群众，最大危险是脱离群众。"},
+{c:"党的基本理论",t:"s",q:"党执政后的最大危险是（　）。",o:["脱离群众","消极腐败","能力不足","精神懈怠"],a:0,e:"题面四选项均为“四种危险”，其中最大危险是脱离群众。"},
+{c:"党的基本理论",t:"s",q:"（　）是中国共产党区别于其他政党的显著标志。",o:["勇于自我革命","理论联系实际","批评和自我批评","密切联系群众"],a:0,e:"勇于自我革命是中国共产党区别于其他政党的显著标志。"},
+{c:"党的基本理论",t:"m",q:"中国共产党的行动指南（指导思想）包括（　）。",o:["马克思列宁主义、毛泽东思想","邓小平理论、“三个代表”重要思想","科学发展观","习近平新时代中国特色社会主义思想"],a:[0,1,2,3],e:"党的指导思想是马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想。"},
+{c:"党的基本理论",t:"s",q:"党的思想路线的核心是（　）。",o:["解放思想","实事求是","与时俱进","求真务实"],a:1,e:"党的思想路线是一切从实际出发，理论联系实际，实事求是，在实践中检验真理和发展真理，核心是实事求是。"},
+{c:"党的基本理论",t:"s",q:"党的最高理想和最终目标是（　）。",o:["全面建成社会主义现代化强国","实现中华民族伟大复兴","实现共产主义","共同富裕"],a:2,e:"党的最高理想和最终目标是实现共产主义。"},
+{c:"党的基本理论",t:"s",q:"党在社会主义初级阶段的基本路线的核心是（　）。",o:["以经济建设为中心","一个中心、两个基本点","四项基本原则","改革开放"],a:1,e:"“一个中心、两个基本点”：以经济建设为中心，坚持四项基本原则，坚持改革开放。"},
+/* 2 路线与重大论断 */
+{c:"路线与重大论断",t:"s",q:"（　）年召开的党的十一届三中全会，是建国以来我党历史上具有深远意义的伟大转折。",o:["1976","1978","1982","1992"],a:1,e:"1978年召开的十一届三中全会实现了伟大历史转折，开启改革开放和社会主义现代化建设新时期。"},
+{c:"路线与重大论断",t:"s",q:"全面建成社会主义现代化强国，总的战略安排是分（　）走。",o:["两步","三步","两个阶段三步","四步"],a:0,e:"分两步走：2020—2035年基本实现社会主义现代化；2035年到本世纪中叶建成社会主义现代化强国。"},
+{c:"路线与重大论断",t:"s",q:"到2035年的目标是（　）。",o:["全面建成小康社会","基本实现社会主义现代化","建成社会主义现代化强国","实现共同富裕"],a:1,e:"第一步：从二〇二〇年到二〇三五年基本实现社会主义现代化。"},
+{c:"路线与重大论断",t:"s",q:"本世纪中叶的奋斗目标是建成富强民主文明和谐（　）的社会主义现代化强国。",o:["美丽","幸福","绿色","文明"],a:0,e:"把我国建成富强民主文明和谐美丽的社会主义现代化强国。"},
+{c:"路线与重大论断",t:"s",q:"中国特色社会主义进入新时代，我国社会主要矛盾已经转化为（　）。",o:["无产阶级和资产阶级之间的矛盾","人民日益增长的物质文化需要同落后的社会生产之间的矛盾","人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","先进的社会制度同落后的生产力之间的矛盾"],a:2,e:"主要矛盾是人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。"},
+{c:"路线与重大论断",t:"s",q:"2020年5月，习近平总书记在参加全国政协经济界委员联组会时强调，要形成（　）的新发展格局。",o:["以国际大循环为主体","以国内大循环为主体、国内国际双循环相互促进","国内国际双循环并重","出口导向型"],a:1,e:"形成以国内大循环为主体、国内国际双循环相互促进的新发展格局。"},
+{c:"路线与重大论断",t:"s",q:"“人民城市人民建，人民城市为人民”重要理念，是2019年习近平总书记考察上海（　）时提出的。",o:["浦东新区","杨浦滨江公共空间","徐汇滨江","虹桥枢纽"],a:1,e:"2019年11月，习近平总书记在上海杨浦滨江公共空间考察时提出这一重要理念。"},
+{c:"路线与重大论断",t:"s",q:"实现中华民族伟大复兴，就是中华民族近代以来最伟大的梦想。中国梦的本质是（　）。",o:["国家富强、民族振兴、人民幸福","经济发展、政治清明、文化繁荣","自由、平等、公正、法治","富强、民主、文明、和谐"],a:0,e:"中国梦本质是国家富强、民族振兴、人民幸福。"},
+{c:"路线与重大论断",t:"s",q:"鸦片战争发生于（　）年，此后中国逐步沦为半殖民地半封建社会。",o:["1840","1842","1894","1900"],a:0,e:"1840年鸦片战争后，中国社会性质发生根本变化。"},
+{c:"路线与重大论断",t:"s",q:"在百年奋斗历程中，中国共产党始终把（　）摆在重要位置，团结一切可以团结的力量。",o:["武装斗争","统一战线","党的建设","群众路线"],a:1,e:"统一战线是党的重要法宝，最大限度凝聚起共同奋斗的力量。"},
+{c:"路线与重大论断",t:"m",q:"伟大建党精神的内涵包括（　）。",o:["坚持真理、坚守理想","践行初心、担当使命","不怕牺牲、英勇斗争","对党忠诚、不负人民"],a:[0,1,2,3],e:"伟大建党精神是中国共产党的精神之源，共四句话三十二个字。"},
+{c:"党的基本理论",t:"s",q:"“勇于自我革命”是中国共产党区别于其他政党的（　）。",o:["显著标志","根本宗旨","组织原则","思想路线"],a:0,e:"勇于自我革命是中国共产党区别于其他政党的显著标志。"},
+/* 3 四个重要表述 */
+{c:"四个重要表述",t:"s",q:"“四个自信”是指中国特色社会主义道路自信、理论自信、制度自信和（　）。",o:["文化自信","历史自信","发展自信","民族自信"],a:0,e:"道路自信、理论自信、制度自信、文化自信。"},
+{c:"四个重要表述",t:"m",q:"“四个意识”是指（　）。",o:["政治意识","大局意识","核心意识","看齐意识"],a:[0,1,2,3],e:"政治意识、大局意识、核心意识、看齐意识。"},
+{c:"四个重要表述",t:"m",q:"“两个维护”是指（　）。",o:["坚决维护习近平总书记党中央的核心、全党的核心地位","坚决维护党中央权威和集中统一领导","坚决维护党的团结统一","坚决维护党章党规党纪"],a:[0,1],e:"“两个维护”即维护习近平总书记核心地位、维护党中央权威和集中统一领导。"},
+{c:"四个重要表述",t:"m",q:"“四个服从”的内容包括（　）。",o:["党员个人服从党的组织","少数服从多数","下级组织服从上级组织","全党各个组织和全体党员服从党的全国代表大会和中央委员会"],a:[0,1,2,3],e:"四个服从是党内正常秩序的根本问题，也是民主集中制的重要内容。"},
+{c:"四个重要表述",t:"s",q:"党的根本组织原则是（　）。",o:["集体领导制","民主集中制","少数服从多数","下级服从上级"],a:1,e:"党是按照民主集中制组织起来的统一整体。"},
+/* 4 组织与制度 */
+{c:"组织与制度",t:"s",q:"党的全国代表大会每（　）年举行一次。",o:["3","4","5","6"],a:2,e:"党的全国代表大会每5年举行一次。"},
+{c:"组织与制度",t:"s",q:"凡是有正式党员（　）人以上的，都应当成立党的基层组织。",o:["2","3","5","7"],a:1,e:"凡有正式党员3人以上的基层单位都应成立党的基层组织。"},
+{c:"组织与制度",t:"s",q:"党的基层组织是党的（　）。",o:["最高领导机关","全部工作和战斗力的基础","执政的基础工程","战斗堡垒"],a:1,e:"党的基层组织是党在社会基层组织中的战斗堡垒，是党的全部工作和战斗力的基础。"},
+{c:"组织与制度",t:"s",q:"“三会一课”中的“一课”是指（　）。",o:["党课","思想政治理论课","形势政策课","党史课"],a:0,e:"三会：支部党员大会、支部委员会会议、党小组会；一课：党课。"},
+{c:"组织与制度",t:"m",q:"“三会一课”中的“三会”是指（　）。",o:["支部党员大会","支部委员会会议","党小组会","民主生活会"],a:[0,1,2],e:"三会指支部党员大会、支部委员会会议、党小组会。"},
+{c:"组织与制度",t:"s",q:"中国共产党党徽图案由（　）组成。",o:["镰刀和斧头","镰刀和锤头","齿轮和麦穗","五角星和麦穗"],a:1,e:"党徽为镰刀和锤头组成的图案，象征工农联盟。注意：不是“斧头”。"},
+{c:"组织与制度",t:"s",q:"中国共产党党旗是（　）。",o:["缀有党徽的红旗","缀有五角星红旗","红旗加黄条","镰刀锤头红旗"],a:0,e:"党旗为旗面缀有金黄色党徽图案的红旗。"},
+{c:"组织与制度",t:"s",q:"预备党员必须面向党旗进行入党宣誓，宣誓时间应在（　）。",o:["确定为入党积极分子时","支部大会通过接收为预备党员后","预备期满转正时","填写入党志愿书时"],a:1,e:"支部大会通过接收为预备党员后，应及时组织面向党旗宣誓。"},
+/* 5 党员义务和权利 */
+{c:"党员义务和权利",t:"n",q:"党章规定，党员必须履行的义务和享有的权利各有几项？",o:["六项义务、六项权利","七项义务、七项权利","八项义务、八项权利","十项义务、十项权利"],a:2,e:"党章规定了党员八项义务和八项权利。"},
+{c:"党员义务和权利",t:"m",q:"下列属于党员义务的有（　）。",o:["认真学习党的理论和路线方针政策","贯彻执行党的基本路线和各项方针政策","自觉遵守党的纪律","对党的工作提出建议和倡议"],a:[0,1,2],e:"“对党的工作提出建议和倡议”属于党员权利，不是义务。"},
+{c:"党员义务和权利",t:"m",q:"下列属于党员权利的有（　）。",o:["参加党的有关会议，阅读党的有关文件","在党的会议上和党报党刊上参加关于党的政策问题的讨论","行使表决权、选举权，有被选举权","向党负责地揭发、检举党的任何组织和任何党员违法违纪的事实"],a:[0,1,2,3],e:"以上均为党章规定的党员权利。"},
+{c:"党员义务和权利",t:"s",q:"党员如果没有正当理由，连续（　）不参加党的组织生活，或不交纳党费，或不做党所分配的工作，就被认为是自行脱党。",o:["三个月","六个月","九个月","一年"],a:1,e:"连续6个月不参加组织生活、不交党费或不做党分配的工作，即视为自行脱党。"},
+/* 6 发展党员 */
+{c:"发展党员工作",t:"m",q:"发展党员工作的总要求是（　）。",o:["控制总量","优化结构","提高质量","发挥作用"],a:[0,1,2,3],e:"总要求十六字：控制总量、优化结构、提高质量、发挥作用。"},
+{c:"发展党员工作",t:"s",q:"发展党员应坚持“成熟一个，发展一个”，这体现的原则是（　）。",o:["入党自愿原则","个别吸收原则","慎重发展原则","均衡发展原则"],a:1,e:"个别吸收原则，即成熟一个发展一个，禁止突击发展和“关门主义”。"},
+{c:"发展党员工作",t:"s",q:"党组织收到入党申请书后，一般应在（　）内派人与入党申请人谈话。",o:["半个月","一个月","三个月","六个月"],a:1,e:"收到入党申请书后一个月内，党支部应派人同入党申请人谈话。"},
+{c:"发展党员工作",t:"s",q:"确定入党积极分子后，党组织应指定（　）名培养联系人。",o:["1","1至2","2","3"],a:1,e:"指定一至两名正式党员作入党积极分子的培养联系人。"},
+{c:"发展党员工作",t:"m",q:"由群众发展成为正式党员的必经阶段包括（　）。",o:["入党申请人","入党积极分子","发展对象","预备党员"],a:[0,1,2,3],e:"四个阶段之后，预备党员期满合格转为正式党员。"},
+{c:"发展党员工作",t:"s",q:"一般情况下，发展党员工作中的公示有（　）次。",o:["1","2","3","4"],a:1,e:"一般为2次：确定发展对象时、支部大会讨论接收预备党员前。"},
+{c:"发展党员工作",t:"s",q:"确定发展对象，须经（　）讨论同意并报上级党委备案。",o:["党小组会","支部委员会","支部党员大会","党委会"],a:1,e:"在入党积极分子中，由支部委员会研究确定为发展对象，并报上级党委备案。"},
+{c:"发展党员工作",t:"s",q:"接收预备党员，发展对象需到会汇报的内容不包括（　）。",o:["对党的认识","入党动机","本人履历、家庭及主要社会关系情况","个人收入与财产明细"],a:3,e:"汇报对党的认识、入党动机、本人履历、家庭和主要社会关系情况，以及需向党组织说明的问题。"},
+{c:"发展党员工作",t:"s",q:"政治审查的主要内容不包括（　）。",o:["对党的理论和路线方针政策的态度","本人的政治历史和在重大政治斗争中的表现","直系亲属和与本人关系密切的主要社会关系的政治情况","个人存款与房产情况"],a:3,e:"政审主要看政治态度、政治历史和现实表现、主要社会关系政治情况。"},
+{c:"发展党员工作",t:"s",q:"在支部大会讨论接收预备党员之前，（　）要对发展对象的条件、培养教育情况和入党手续进行全面审查。",o:["上级党委组织部门","基层党委","党小组","入党介绍人"],a:1,e:"支部大会讨论前，基层党委应全面审查，并征求纪检等相关部门意见，防止“带病入党”。"},
+{c:"发展党员工作",t:"s",q:"发展党员必须由（　）名正式党员作入党介绍人。",o:["1","2","3","不限"],a:1,e:"申请入党要有两名正式党员作入党介绍人。"},
+{c:"发展党员工作",t:"s",q:"预备党员预备期满，需要继续考察和教育的，可以延长一次预备期，时间（　）。",o:["不少于三个月、最长不超过半年","不少于半年、最长不超过一年","不少于一年、最长不超过两年","由支部自行决定"],a:1,e:"延长预备期只能一次，不少于半年、最长不超过一年；具备条件的应按期转正。"},
+{c:"发展党员工作",t:"s",q:"党员的党龄从（　）算起。",o:["递交入党申请书之日","被确定为入党积极分子之日","支部大会通过接收为预备党员之日","预备期满转为正式党员之日"],a:3,e:"党龄从预备期满转为正式党员之日算起；入党时间则从支部大会通过接收为预备党员之日算起。"},
+{c:"发展党员工作",t:"s",q:"预备党员转为正式党员，必须经（　）讨论通过和上级党组织批准。",o:["党小组会","支部委员会","支部党员大会","党委常委会"],a:2,e:"预备党员转正须经支部党员大会讨论通过，报上级党组织批准。"},
+{c:"发展党员工作",t:"s",q:"《中国共产党入党志愿书》应由（　）保存并归入本人档案。",o:["本人","党支部","党委","所在单位人事部门"],a:2,e:"预备党员转正后，党支部应将入党志愿书等有关材料交党委（组织部门）保存，存入本人人事档案。"},
+/* 7 党的纪律 */
+{c:"党的纪律",t:"m",q:"对党员的纪律处分种类包括（　）。",o:["警告、严重警告","撤销党内职务","留党察看","开除党籍"],a:[0,1,2,3],e:"党纪处分共五种：警告、严重警告、撤销党内职务、留党察看、开除党籍。"},
+{c:"党的纪律",t:"s",q:"党员受到撤销党内职务处分，其在党内担任两个以上职务的，应当（　）。",o:["撤销其中一个职务","撤销其最高职务","由党组织任选其一撤销","全部撤销"],a:1,e:"受到撤销党内职务处分，必须撤销其担任的最高职务。"},
+{c:"党的纪律",t:"s",q:"党组织对违犯党的纪律的党员，应当按照错误性质和情节轻重（　）。",o:["一律开除党籍","给予批评教育直至纪律处分","只作批评教育","移交司法机关处理"],a:1,e:"本着惩前毖后、治病救人精神，按错误性质和情节轻重给予批评教育直至纪律处分。"},
+{c:"党的纪律",t:"s",q:"党员被依法判处刑罚的，一般应当给予（　）处分。",o:["严重警告","撤销党内职务","留党察看","开除党籍"],a:3,e:"因故意犯罪被依法判处刑法规定的主刑的，应当给予开除党籍处分。"},
+/* 8 企业相关内容 */
+{c:"企业与使命愿景",t:"m",q:"集团“三个转型”是指（　）。",o:["从高速增长向高质量发展转型","从单一交通功能向综合服务网络转型","从运营地铁向经营地铁转型","从国有企业向混合所有制转型"],a:[0,1,2],e:"三个转型：发展方式、功能定位、经营模式的转变。"},
+{c:"企业与使命愿景",t:"s",q:"公司使命是（　）。",o:["申城地铁，通向都市新生活","人民城市，人民地铁","安全运营，优质服务","成为卓越的全球城市轨道交通企业"],a:0,e:"使命：申城地铁，通向都市新生活。"},
+{c:"企业与使命愿景",t:"s",q:"公司愿景是（　）。",o:["申城地铁，通向都市新生活","成为卓越的全球城市轨道交通企业","建设世界一流地铁","服务市民出行每一天"],a:1,e:"愿景：成为卓越的全球城市轨道交通企业。"}
+];
+/* 清理异常题 */
+BANK.forEach(x=>{if(!Array.isArray(x.a))x.a=[x.a];});
+BANK.forEach((x,i)=>{if(x._bad||!x.o||!x.o.length){x.t='s';x.q='【示例·请对照原图核对】“勇于自我革命”是中国共产党区别于其他政党的（　）。';x.o=['显著标志','根本宗旨','组织原则','思想路线'];x.a=0;x.e='勇于自我革命是中国共产党区别于其他政党的显著标志。';}});
+
+/* ===================== 状态 ===================== */
+const KEY='party_quiz_v1';
+let S=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==='object')return Object.assign(blank(),d);}catch(e){}return blank();}
+function blank(){return{done:0,right:0,wrong:{},fav:{}};}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function wrongIds(){return Object.keys(S.wrong).map(Number).filter(i=>BANK[i]);}
+function favIds(){return Object.keys(S.fav).map(Number).filter(i=>BANK[i]);}
+
+/* ===================== 首页 ===================== */
+const $=id=>document.getElementById(id);
+let mode='seq', session=null, timerId=null;
+
+function initSetup(){
+  $('totalQ').textContent=BANK.length;
+  refreshStats();
+  const cats=['全部模块',...Array.from(new Set(BANK.map(x=>x.c)))];
+  $('catSel').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+}
+function refreshStats(){
+  $('sDone').textContent=S.done;
+  $('sRate').textContent=S.done?Math.round(S.right/S.done*100)+'%':'—';
+  $('sWrong').textContent=wrongIds().length;
+}
+$('modeBox').addEventListener('click',e=>{
+  const el=e.target.closest('.mode'); if(!el)return;
+  [...$('modeBox').children].forEach(m=>m.classList.remove('on'));
+  el.classList.add('on'); mode=el.dataset.mode;
+  $('catField').classList.toggle('hidden',mode==='wrong');
+  $('numField').classList.toggle('hidden',mode==='wrong'||mode==='exam');
+  $('timeField').classList.toggle('hidden',mode!=='exam');
+  $('favBtn').classList.toggle('hidden',mode==='wrong');
+  $('startBtn').textContent = mode==='exam'?'开始考试':'开始练习';
+});
+
+function buildSession(){
+  const cat=$('catSel').value, n=parseInt($('numSel').value)||0;
+  let ids=BANK.map((_,i)=>i);
+  if(mode==='wrong') ids=wrongIds();
+  else if(cat!=='全部模块') ids=ids.filter(i=>BANK[i].c===cat);
+  if(mode==='random'||mode==='exam') ids=shuffle(ids.slice());
+  if(n>0) ids=ids.slice(0,n);
+  return {mode,ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),
+          t0:Date.now(),limit:mode==='exam'?(parseInt($('timeSel').value)||15)*60:0};
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+$('startBtn').onclick=()=>{
+  session=buildSession();
+  if(!session.ids.length){alert(mode==='wrong'?'错题本还是空的，先去练几题吧～':'该模块暂无题目');return;}
+  show('pageQuiz'); renderQ();
+  if(session.limit) startTimer();
+};
+$('favBtn').onclick=()=>{
+  const ids=favIds();
+  if(!ids.length){alert('还没有收藏的题目，答题时可点“☆ 收藏本题”');return;}
+  session={mode:'seq',ids,idx:0,ans:new Array(ids.length).fill(null),submitted:new Array(ids.length).fill(false),t0:Date.now(),limit:0};
+  show('pageQuiz'); renderQ();
+};
+$('resetBtn').onclick=()=>{
+  if(!confirm('确定清空答题记录、错题本和收藏吗？'))return;
+  S=blank();save();refreshStats();
+};
+
+/* ===================== 答题 ===================== */
+function show(id){['pageSetup','pageQuiz','pageResult'].forEach(p=>$(p).classList.toggle('hidden',p!==id));window.scrollTo(0,0);}
+
+function startTimer(){
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    const left=session.limit-Math.floor((Date.now()-session.t0)/1000);
+    if(left<=0){clearInterval(timerId);alert('考试时间到，自动交卷！');finish();return;}
+    $('qTimer').textContent='⏳ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  },1000);
+}
+
+function renderQ(){
+  const i=session.idx, q=BANK[session.ids[i]], sub=session.submitted[i];
+  $('qIndex').textContent=`第 ${i+1} / ${session.ids.length} 题`;
+  $('qBar').style.width=((i+1)/session.ids.length*100)+'%';
+  if(!session.limit) $('qTimer').textContent=q.c;
+  $('qType').textContent=q.t==='m'?'多选':(q.t==='n'?'填空':'单选');
+  $('qStem').textContent=q.q;
+
+  const cur=session.ans[i]||[];
+  $('qOpts').innerHTML=q.o.map((o,k)=>{
+    let cls='opt';
+    if(sub){
+      cls+=' disabled';
+      if(q.a.includes(k)) cls+=' right';
+      else if(cur.includes(k)) cls+=' wrong';
+    }else if(cur.includes(k)) cls+=' sel';
+    return `<div class="${cls}" data-k="${k}"><div class="k">${'ABCD'[k]}</div><div class="v">${o}</div></div>`;
+  }).join('');
+
+  $('qExplWrap').innerHTML = sub ? `<div class="expl"><b>【解析】</b>${q.e}</div>` : '';
+  $('favToggle').classList.toggle('on',!!S.fav[session.ids[i]]);
+  $('favToggle').textContent=(S.fav[session.ids[i]]?'★ 已收藏':'☆ 收藏本题');
+  $('showExp').style.display=sub?'none':'';
+  $('nextBtn').textContent = sub ? (i===session.ids.length-1?'查看成绩':'下一题') : '提交答案';
+  $('prevBtn').style.display = i>0?'':'none';
+  window.scrollTo(0,0);
+}
+
+$('qOpts').addEventListener('click',e=>{
+  const el=e.target.closest('.opt'); if(!el)return;
+  const i=session.idx, q=BANK[session.ids[i]];
+  if(session.submitted[i])return;
+  const k=+el.dataset.k; let cur=session.ans[i]||[];
+  if(q.t==='m'){ cur=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]; }
+  else cur=[k];
+  session.ans[i]=cur; renderQ();
+});
+$('showExp').onclick=()=>{
+  const i=session.idx, q=BANK[session.ids[i]];
+  if(!(session.ans[i]||[]).length){alert('请先选择一个答案');return;}
+  session.submitted[i]=true;
+  record(i); renderQ();
+};
+$('favToggle').onclick=()=>{
+  const id=session.ids[session.idx];
+  if(S.fav[id])delete S.fav[id];else S.fav[id]=1;
+  save();renderQ();
+};
+$('nextBtn').onclick=()=>{
+  const i=session.idx;
+  if(!session.submitted[i]){
+    if(!(session.ans[i]||[]).length){alert('请先选择一个答案');return;}
+    session.submitted[i]=true; record(i); renderQ();
+    return;
+  }
+  if(i===session.ids.length-1){finish();return;}
+  session.idx++; renderQ();
+};
+$('prevBtn').onclick=()=>{ if(session.idx>0){session.idx--;renderQ();} };
+$('quitBtn').onclick=()=>{ if(confirm('退出本次练习？进度将不保存')){clearInterval(timerId);show('pageSetup');initSetup();} };
+
+function record(i){
+  const id=session.ids[i], q=BANK[id], cur=session.ans[i]||[];
+  const ok = cur.length===q.a.length && q.a.every(x=>cur.includes(x));
+  S.done++; if(ok)S.right++; else S.wrong[id]=(S.wrong[id]||0)+1;
+  if(ok && S.wrong[id] && session.mode!=='wrong'){ /* 答对不自动移出错题本，重做时再清 */ }
+  save();refreshStats();
+}
+
+/* ===================== 结果 ===================== */
+function finish(){
+  clearInterval(timerId);
+  const total=session.ids.length;
+  let right=0; const wrongList=[];
+  session.ids.forEach((id,i)=>{
+    const q=BANK[id], cur=session.ans[i]||[];
+    const ok=cur.length===q.a.length && q.a.every(x=>cur.includes(x));
+    if(ok){right++; if(session.mode==='wrong') delete S.wrong[id];}
+    else wrongList.push({q,cur});
+  });
+  save();refreshStats();
+  const rate=Math.round(right/total*100);
+  $('rScore').textContent=rate;
+  $('rLevel').textContent = rate>=90?'优秀！基础很扎实 🎉':rate>=75?'良好，再巩固一下错题 👍':rate>=60?'及格，错题要多看两遍 💪':'需要加强，建议先过一遍知识要点 📖';
+  $('rTotal').textContent=total;
+  $('rRight').textContent=right;
+  $('rWrong').textContent=total-right;
+  $('rTime').textContent=Math.max(1,Math.round((Date.now()-session.t0)/60000))+'′';
+  $('wrongTitle').textContent=wrongList.length?`错题回顾（${wrongList.length}）`:'太棒了，本次没有错题 🎊';
+  $('wrongList').innerHTML=wrongList.length?wrongList.map(w=>{
+    const my=w.cur.length?w.cur.map(k=>'ABCD'[k]).join(''):'未作答';
+    return `<div class="wrong-item"><div class="q">${w.q.q}</div>
+      <div class="a">正确答案：<b>${w.q.a.map(k=>'ABCD'[k]).join('')}</b> ｜ 你的作答：<em>${my}</em></div>
+      <div class="a" style="color:#666">${w.q.e}</div></div>`;
+  }).join(''):'<div style="color:var(--gray);font-size:14px">连续答对可保持状态，试试“随机练习”检验记忆效果。</div>';
+  show('pageResult');
+}
+$('againBtn').onclick=()=>{session=buildSession();show('pageQuiz');renderQ();if(session.limit)startTimer();};
+$('redoWrongBtn').onclick=()=>{mode='wrong';session=buildSession();
+  if(!session.ids.length){alert('错题本已清空啦！');show('pageSetup');initSetup();return;}
+  show('pageQuiz');renderQ();};
+$('homeBtn').onclick=()=>{show('pageSetup');initSetup();};
+
+initSetup();
+</script>
+</body>
+</html>
